@@ -74,6 +74,9 @@
   U.fotoContoh = (nama) => ASET + 'contoh-' + nama + '.webp';
   // Musik bawaan tiap preset (rekaman bebas pakai). Dipakai bila pengguna belum memasang lagu sendiri.
   const MUSIK = { 'dusty-rose': 'chopin-nocturne-op9-2', ivory: 'satie-gymnopedie-1', sage: 'romance-anonimo-gitar', monokrom: 'bach-air', pasir: 'pachelbel-canon', malam: 'debussy-clair-de-lune' };
+  // Ornamen bawaan tiap preset: ilustrasi botani asli (Redouté, Köhler, herbarium). Monokrom & malam tetap bersih.
+  const ORNAMEN = { 'dusty-rose': 'mawar-merah-muda', ivory: 'mawar-kering', sage: 'daun-salam', pasir: 'mawar-kering' };
+  U.ornamenBawaan = (preset) => (ORNAMEN[preset] ? ASET + 'bingkai/' + ORNAMEN[preset] + '.webp' : '');
   U.musikBawaan = (preset) => ASET + 'musik/' + (MUSIK[preset] || MUSIK['dusty-rose']) + '.mp3';
   U.urlMusik = (D) => { const m = (D.tema && D.tema.musik) || {}; return m.url || (m.mati ? '' : U.musikBawaan(D.tema && D.tema.preset)); };
   const SAMPUL_CONTOH = { ivory: 'galeri-6', sage: 'wanita', monokrom: 'pria', pasir: 'galeri-2', malam: 'galeri-1' };
@@ -181,6 +184,7 @@
     const edit = !!opsi.edit;
     root.textContent = '';
     root.className = 'u-root' + (edit ? ' u-edit' : '');
+    root.dataset.preset = (D.tema && D.tema.preset) || '';
     U.terapkanTema(root, D.tema);
     const M = D.mempelai || {};
     const kunciA = M.urutan === 'wanita-dulu' ? 'wanita' : 'pria', kunciB = kunciA === 'pria' ? 'wanita' : 'pria';
@@ -205,7 +209,9 @@
       const o = (D.tema || {}).ornamen;
       if (o === 'none') return edit ? h('div', { class: 'u-orn ' + cls, 'data-ornamen': '', 'aria-hidden': 'true' }) : null;
       const w = h('div', { class: 'u-orn ' + cls, 'data-rv': '', 'aria-hidden': 'true', 'data-ornamen': '' });
-      w.appendChild(o ? h('img', { src: o, alt: '' }) : svgMawar());
+      const bawaan = U.ornamenBawaan((D.tema || {}).preset);
+      if (!o && bawaan) w.classList.add('u-orn-botani');
+      w.appendChild(o ? h('img', { src: o, alt: '' }) : bawaan ? h('img', { src: bawaan, alt: '' }) : svgMawar());
       return w;
     }
     const nama = () => [T('span', `mempelai.${kunciA}.panggilan`, null, 'Nama'), ' & ', T('span', `mempelai.${kunciB}.panggilan`, null, 'Nama')];

@@ -331,6 +331,9 @@ html.mode-edit .ketuk { display: none; }
 .galeri { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .galeri figure { margin: 0; min-width: 0; }
 .galeri .foto { aspect-ratio: 4 / 5; border-radius: 12px; }
+/* bingkai dari tatahan emas gunungan wayang kulit asli */
+.galeri > figure:not(:first-of-type) { padding: 7px; border-radius: 18px; background: url("../aset/bingkai/tekstur-tatahan.webp") center / 150px; box-shadow: 0 14px 28px rgba(20,26,54,.25), inset 0 0 0 1px rgba(255,230,170,.35); }
+.galeri > figure:not(:first-of-type) .foto { border-radius: 11px; box-shadow: 0 0 0 1.5px rgba(20,26,54,.55); }
 .galeri > figure:first-of-type { grid-column: span 2; margin: 0 -22px 4px; }
 .galeri > figure:first-of-type .foto { aspect-ratio: 1; border-radius: 0; -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 16%, #000 70%, transparent); max-width: none; }
 .galeri > figure:nth-of-type(3n+4), .galeri > figure:nth-of-type(3n+2):last-of-type { grid-column: span 2; }

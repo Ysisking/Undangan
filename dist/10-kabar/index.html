@@ -137,6 +137,38 @@ html.js.locked:not(.is-opening) .isi { visibility: hidden; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
+/* ===== Bingkai berseni (material nyata) =====
+   .kertas-foto : foto tercetak di kertas bertepi sobek (deckle), berbayang lembut.
+                  Isi: <span class="lembar-kertas"></span><div class="foto" ...></div>
+                  Varian bentuk: .datar (3:2), .persegi (1:1); bawaan tegak (4:5).
+   .selotip     : potongan selotip kertas di sudut foto (.kiri / .kanan).
+   .botani      : ilustrasi botani asli yang menumpang di tepi bingkai.
+   .bingkai-kain: foto berbingkai kain/keramik asli (--tekstur), dengan garis emas di dalam. */
+.kertas-foto { position: relative; aspect-ratio: 4 / 5; filter: drop-shadow(0 12px 18px rgba(40,28,20,.16)) drop-shadow(0 2px 3px rgba(40,28,20,.14)); }
+.kertas-foto.datar { aspect-ratio: 10 / 7; }
+.kertas-foto.persegi { aspect-ratio: 1; }
+.kertas-foto > .lembar-kertas, .kertas-foto > .foto { position: absolute; inset: 0; }
+.kertas-foto > .lembar-kertas { background: var(--warna-kertas, #fffdf8); -webkit-mask: url("../aset/bingkai/sobek-tegak.png") 0 0 / 100% 100% no-repeat; mask: url("../aset/bingkai/sobek-tegak.png") 0 0 / 100% 100% no-repeat; }
+.kertas-foto > .lembar-kertas::after { content: ""; position: absolute; inset: 0; opacity: .5; background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.7), transparent 60%), radial-gradient(ellipse at 80% 90%, rgba(150,120,90,.12), transparent 60%); }
+.kertas-foto > .foto { -webkit-mask: url("../aset/bingkai/sobek-tegak-dalam.png") 0 0 / 100% 100% no-repeat; mask: url("../aset/bingkai/sobek-tegak-dalam.png") 0 0 / 100% 100% no-repeat; }
+.kertas-foto.datar > .lembar-kertas { -webkit-mask-image: url("../aset/bingkai/sobek-datar.png"); mask-image: url("../aset/bingkai/sobek-datar.png"); }
+.kertas-foto.datar > .foto { -webkit-mask-image: url("../aset/bingkai/sobek-datar-dalam.png"); mask-image: url("../aset/bingkai/sobek-datar-dalam.png"); }
+.kertas-foto.persegi > .lembar-kertas { -webkit-mask-image: url("../aset/bingkai/sobek-persegi.png"); mask-image: url("../aset/bingkai/sobek-persegi.png"); }
+.kertas-foto.persegi > .foto { -webkit-mask-image: url("../aset/bingkai/sobek-persegi-dalam.png"); mask-image: url("../aset/bingkai/sobek-persegi-dalam.png"); }
+.kertas-foto > .foto[data-empty]::before { inset: 14%; }
+.selotip { position: absolute; z-index: 2; width: 34%; max-width: 96px; height: 24px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 40%), var(--warna-selotip, rgba(238,226,198,.82));
+  clip-path: polygon(0 8%, 4% 0, 9% 10%, 14% 2%, 19% 9%, 25% 0, 100% 0, 97% 30%, 100% 55%, 96% 80%, 100% 100%, 86% 92%, 74% 100%, 0 100%, 3% 70%, 0 40%);
+  box-shadow: inset 0 0 0 100px rgba(255,255,255,.04); }
+.selotip.kiri { left: -4%; top: 3%; transform: rotate(-38deg); }
+.selotip.kanan { right: -4%; top: 3%; transform: rotate(38deg); }
+.selotip.bawah-kanan { right: -4%; bottom: 4%; transform: rotate(-36deg); }
+.botani { position: absolute; z-index: 3; pointer-events: none; height: auto; filter: drop-shadow(0 6px 8px rgba(40,28,20,.18)); }
+.bingkai-kain { position: relative; padding: 11px; background: var(--tekstur) center / var(--ukuran-tekstur, 240px); box-shadow: 0 16px 34px rgba(0,0,0,.18); }
+.bingkai-kain::after { content: ""; position: absolute; inset: 8px; border: 1.5px solid var(--garis-kain, #e6c88a); border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
+.bingkai-kain > .foto { width: 100%; height: 100%; border-radius: inherit; }
+html.mode-edit .botani, html.mode-edit .selotip { opacity: .55; }
+
 body { background: var(--meja); color: var(--tinta); font: 400 15.5px/1.6 var(--f-isi); font-optical-sizing: auto; }
 .kertas { background: var(--kertas) var(--serat); }
 
@@ -221,6 +253,9 @@ html:not(.mode-edit) .ticker .jalan { animation: ticker 26s linear infinite; }
 .profil-list > * { min-width: 0; }
 .profil + .profil { border-left: 1px solid var(--garis); padding-left: 16px; }
 .profil .foto { aspect-ratio: 3 / 4; border: 1px solid var(--garis); }
+.profil .kliping { margin: 4px 2px 0; transform: rotate(-1.5deg); }
+.profil + .profil .kliping { transform: rotate(1.5deg); }
+.profil + .profil .selotip { left: auto; right: -4%; transform: rotate(38deg); }
 .profil h3 { margin: 10px 0 2px; font: 900 26px/1 var(--f-judul); }
 .profil .nl { font: 500 10.5px/1.35 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; }
 .profil p { margin: 8px 0 0; font-size: 14px; line-height: 1.55; text-wrap: pretty; }
@@ -254,11 +289,19 @@ html:not(.mode-edit) .ticker .jalan { animation: ticker 26s linear infinite; }
 .kronik-butir p { margin: 0; font-size: 14.5px; line-height: 1.55; white-space: pre-line; }
 
 /* Foto pekan ini */
-.galeri { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.galeri { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; padding-inline: 4px; }
 .galeri figure { margin: 0; min-width: 0; }
 .galeri > :first-child { grid-column: span 2; }
-.galeri .foto { aspect-ratio: 3 / 4; border: 1px solid var(--garis); }
-.galeri > :first-child .foto { aspect-ratio: 16 / 10; }
+/* Kliping: potongan koran bertepi sobek yang ditempel selotip */
+.kliping { --warna-kertas: #f4efe2; --warna-selotip: rgba(236,226,196,.78); }
+.kliping > .foto { position: absolute !important; inset: 0; border: 0 !important; aspect-ratio: auto !important; }
+.galeri > figure:nth-child(odd) .kliping { transform: rotate(-1.6deg); }
+.galeri > figure:nth-child(even) .kliping { transform: rotate(1.8deg) translateY(10px); }
+.galeri > figure:nth-child(even) .selotip { left: auto; right: -4%; transform: rotate(38deg); }
+.galeri > :first-child .kliping { aspect-ratio: 10 / 7; transform: rotate(-.8deg); }
+.galeri > :first-child .kliping > .lembar-kertas { -webkit-mask-image: url("../aset/bingkai/sobek-datar.png"); mask-image: url("../aset/bingkai/sobek-datar.png"); }
+.galeri > :first-child .kliping > .foto { -webkit-mask-image: url("../aset/bingkai/sobek-datar-dalam.png"); mask-image: url("../aset/bingkai/sobek-datar-dalam.png"); }
+.galeri figcaption { margin-top: 10px !important; }
 .galeri figcaption { margin-top: 4px; font: 400 11.5px/1.35 var(--f-mono); color: var(--tinta-2); }
 .galeri figcaption:empty { display: none; }
 .petunjuk-warna { margin: 10px 0 0; font: 400 11px/1.4 var(--f-mono); color: var(--tinta-2); }
@@ -411,7 +454,7 @@ html.musik-on .navigasi .tombol-musik .gelombang { animation: siar 1.4s ease-in-
     <h2 class="judul-koran" data-reveal>Mengenal Kedua Mempelai</h2>
     <div class="profil-list">
       <article class="profil" data-reveal="up">
-        <div class="foto foto-cetak" data-src="$.a.foto" data-zoom></div>
+        <div class="kertas-foto kliping"><span class="lembar-kertas"></span><div class="foto foto-cetak" data-src="$.a.foto" data-zoom></div><span class="selotip kiri"></span></div>
         <h3 data-k="$.a.panggilan"></h3>
         <div class="nl" data-k="$.a.nama"></div>
         <p data-k="$.a.profil"></p>
@@ -419,7 +462,7 @@ html.musik-on .navigasi .tombol-musik .gelombang { animation: siar 1.4s ease-in-
         <a class="ig" data-href="$.a.instagram|igurl" data-k="$.a.instagram|ig"></a>
       </article>
       <article class="profil" data-reveal="up" style="--d:120ms">
-        <div class="foto foto-cetak" data-src="$.b.foto" data-zoom></div>
+        <div class="kertas-foto kliping"><span class="lembar-kertas"></span><div class="foto foto-cetak" data-src="$.b.foto" data-zoom></div><span class="selotip kiri"></span></div>
         <h3 data-k="$.b.panggilan"></h3>
         <div class="nl" data-k="$.b.nama"></div>
         <p data-k="$.b.profil"></p>
@@ -470,7 +513,7 @@ html.musik-on .navigasi .tombol-musik .gelombang { animation: siar 1.4s ease-in-
   <section class="bagian" id="galeri" data-if="galeri">
     <div class="rubrik"><span>Foto Pekan Ini</span><span>Hal. 5</span></div>
     <div class="galeri" data-each="galeri">
-      <template><figure data-reveal="up"><div class="foto foto-cetak" data-src=".src" data-attr="data-caption=.ket" data-zoom></div><figcaption data-k=".ket"></figcaption></figure></template>
+      <template><figure data-reveal="up"><div class="kertas-foto kliping"><span class="lembar-kertas"></span><div class="foto foto-cetak" data-src=".src" data-attr="data-caption=.ket" data-zoom></div><span class="selotip kiri"></span></div><figcaption data-k=".ket"></figcaption></figure></template>
     </div>
     <p class="petunjuk-warna">Ketuk foto untuk melihat versi berwarna.</p>
     <div class="video-bingkai" data-if="video" data-video></div>

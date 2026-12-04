@@ -160,7 +160,11 @@ html.is-opening .rumah { transform: translate(-50%, 70%); }
 .orang { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; aspect-ratio: 4 / 5.2; padding: 0 20px 22px; border-radius: 24px; overflow: hidden; color: var(--krem); box-shadow: 0 0 0 1px rgba(184,138,74,.5), 0 18px 40px rgba(90,20,24,.18); isolation: isolate; }
 .orang > .foto { position: absolute; inset: 0; z-index: -2; background-position: center 22%; }
 .orang::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 32%, rgba(90,20,24,.55) 58%, rgba(70,14,18,.96) 100%); pointer-events: none; }
-.orang::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--songket) 0 0 / 12px 8px repeat-x; opacity: .9; }
+.orang::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 10px; pointer-events: none;
+  background: url("../aset/bingkai/tekstur-songket.webp") center / 260px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  box-shadow: inset 0 0 0 1px rgba(232,200,140,.6); }
+.orang { padding: 0 26px 28px !important; }
 .pita-nama { font: 600 10px/1.4 var(--f-isi); letter-spacing: .24em; text-transform: uppercase; color: #e8c88c; }
 .orang h3 { margin: 6px 0 0; font: 700 22px/1.25 var(--f-judul); color: var(--krem); text-wrap: balance; }
 .orang p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.55; color: rgba(247,239,230,.82); }
@@ -209,6 +213,8 @@ html.is-opening .rumah { transform: translate(-50%, 70%); }
 /* Galeri */
 .galeri { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
 .galeri .foto { aspect-ratio: 3 / 4; border-radius: 999px 999px 10px 10px; }
+.galeri > figure:not(:first-child) { padding: 7px; border-radius: 999px 999px 16px 16px; background: url("../aset/bingkai/tekstur-songket.webp") center / 200px; box-shadow: 0 12px 26px rgba(90,20,24,.18); }
+.galeri > figure:nth-child(4n+1):not(:first-child), .galeri > figure:nth-child(4n+4) { border-radius: 16px; }
 .galeri > :nth-child(4n+1) .foto, .galeri > :nth-child(4n+4) .foto { border-radius: 10px; }
 .galeri > :first-child { grid-column: span 2; margin: 0 calc(-1 * max(24px, env(safe-area-inset-left, 0px))); }
 .galeri > :first-child .foto { aspect-ratio: 4 / 3.3; border-radius: 0; -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 72%, transparent); mask-image: linear-gradient(transparent, #000 15%, #000 72%, transparent); max-width: none; }

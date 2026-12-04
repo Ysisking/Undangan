@@ -208,6 +208,38 @@ html.js.locked:not(.is-opening) .isi { visibility: hidden; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
+/* ===== Bingkai berseni (material nyata) =====
+   .kertas-foto : foto tercetak di kertas bertepi sobek (deckle), berbayang lembut.
+                  Isi: <span class="lembar-kertas"></span><div class="foto" ...></div>
+                  Varian bentuk: .datar (3:2), .persegi (1:1); bawaan tegak (4:5).
+   .selotip     : potongan selotip kertas di sudut foto (.kiri / .kanan).
+   .botani      : ilustrasi botani asli yang menumpang di tepi bingkai.
+   .bingkai-kain: foto berbingkai kain/keramik asli (--tekstur), dengan garis emas di dalam. */
+.kertas-foto { position: relative; aspect-ratio: 4 / 5; filter: drop-shadow(0 12px 18px rgba(40,28,20,.16)) drop-shadow(0 2px 3px rgba(40,28,20,.14)); }
+.kertas-foto.datar { aspect-ratio: 10 / 7; }
+.kertas-foto.persegi { aspect-ratio: 1; }
+.kertas-foto > .lembar-kertas, .kertas-foto > .foto { position: absolute; inset: 0; }
+.kertas-foto > .lembar-kertas { background: var(--warna-kertas, #fffdf8); -webkit-mask: url("../aset/bingkai/sobek-tegak.png") 0 0 / 100% 100% no-repeat; mask: url("../aset/bingkai/sobek-tegak.png") 0 0 / 100% 100% no-repeat; }
+.kertas-foto > .lembar-kertas::after { content: ""; position: absolute; inset: 0; opacity: .5; background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.7), transparent 60%), radial-gradient(ellipse at 80% 90%, rgba(150,120,90,.12), transparent 60%); }
+.kertas-foto > .foto { -webkit-mask: url("../aset/bingkai/sobek-tegak-dalam.png") 0 0 / 100% 100% no-repeat; mask: url("../aset/bingkai/sobek-tegak-dalam.png") 0 0 / 100% 100% no-repeat; }
+.kertas-foto.datar > .lembar-kertas { -webkit-mask-image: url("../aset/bingkai/sobek-datar.png"); mask-image: url("../aset/bingkai/sobek-datar.png"); }
+.kertas-foto.datar > .foto { -webkit-mask-image: url("../aset/bingkai/sobek-datar-dalam.png"); mask-image: url("../aset/bingkai/sobek-datar-dalam.png"); }
+.kertas-foto.persegi > .lembar-kertas { -webkit-mask-image: url("../aset/bingkai/sobek-persegi.png"); mask-image: url("../aset/bingkai/sobek-persegi.png"); }
+.kertas-foto.persegi > .foto { -webkit-mask-image: url("../aset/bingkai/sobek-persegi-dalam.png"); mask-image: url("../aset/bingkai/sobek-persegi-dalam.png"); }
+.kertas-foto > .foto[data-empty]::before { inset: 14%; }
+.selotip { position: absolute; z-index: 2; width: 34%; max-width: 96px; height: 24px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 40%), var(--warna-selotip, rgba(238,226,198,.82));
+  clip-path: polygon(0 8%, 4% 0, 9% 10%, 14% 2%, 19% 9%, 25% 0, 100% 0, 97% 30%, 100% 55%, 96% 80%, 100% 100%, 86% 92%, 74% 100%, 0 100%, 3% 70%, 0 40%);
+  box-shadow: inset 0 0 0 100px rgba(255,255,255,.04); }
+.selotip.kiri { left: -4%; top: 3%; transform: rotate(-38deg); }
+.selotip.kanan { right: -4%; top: 3%; transform: rotate(38deg); }
+.selotip.bawah-kanan { right: -4%; bottom: 4%; transform: rotate(-36deg); }
+.botani { position: absolute; z-index: 3; pointer-events: none; height: auto; filter: drop-shadow(0 6px 8px rgba(40,28,20,.18)); }
+.bingkai-kain { position: relative; padding: 11px; background: var(--tekstur) center / var(--ukuran-tekstur, 240px); box-shadow: 0 16px 34px rgba(0,0,0,.18); }
+.bingkai-kain::after { content: ""; position: absolute; inset: 8px; border: 1.5px solid var(--garis-kain, #e6c88a); border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
+.bingkai-kain > .foto { width: 100%; height: 100%; border-radius: inherit; }
+html.mode-edit .botani, html.mode-edit .selotip { opacity: .55; }
+
 body { background: var(--zamrud); color: var(--tinta); font: 400 16px/1.7 var(--f-isi); }
 .arab { font-family: var(--f-arab); direction: rtl; }
 
@@ -252,14 +284,17 @@ html:not(.mode-edit) .medali.putar { animation: putar 90s linear infinite; }
 
 /* lengkung untuk foto */
 .mihrab { position: relative; -webkit-mask: var(--lengkung) center / 100% 100% no-repeat; mask: var(--lengkung) center / 100% 100% no-repeat; }
-.bingkai { position: relative; padding: 6px; -webkit-mask-image: linear-gradient(#000 58%, transparent 98%); mask-image: linear-gradient(#000 58%, transparent 98%); }
-.bingkai::before { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--sampanye), #a88b5c); -webkit-mask: var(--lengkung) center / 100% 100% no-repeat; mask: var(--lengkung) center / 100% 100% no-repeat; }
+/* Bingkai lengkung dari mozaik keramik asli mihrab Madrasa Imami, Isfahan (1354) */
+.bingkai { position: relative; padding: 12px; filter: drop-shadow(0 14px 22px rgba(15,58,53,.22)); }
+.bingkai::before { content: ""; position: absolute; inset: 0; background: url("../aset/bingkai/tekstur-keramik.webp") center / 190px; -webkit-mask: var(--lengkung) center / 100% 100% no-repeat; mask: var(--lengkung) center / 100% 100% no-repeat; }
+.bingkai::after { content: ""; position: absolute; inset: 9px; background: linear-gradient(var(--sampanye), #a88b5c); -webkit-mask: var(--lengkung) center / 100% 100% no-repeat, var(--lengkung) center / calc(100% - 4px) calc(100% - 4px) no-repeat; -webkit-mask-composite: xor; mask: var(--lengkung) center / 100% 100% no-repeat exclude, var(--lengkung) center / calc(100% - 4px) calc(100% - 4px) no-repeat; pointer-events: none; }
+.bingkai > .foto { z-index: 0; }
 
 /* Hero */
 .hero { padding-top: 56px; }
 .hero .bingkai { width: min(330px, 86%); margin: 22px auto 0; }
 .hero .foto { aspect-ratio: 5 / 7; }
-.hero h2 { position: relative; margin: -40px 0 6px; font: 400 clamp(44px, 13vw, 60px)/1.05 var(--f-judul); color: var(--zamrud); }
+.hero h2 { position: relative; margin: 24px 0 6px; font: 400 clamp(44px, 13vw, 60px)/1.05 var(--f-judul); color: var(--zamrud); }
 .dua-tgl { display: inline-grid; grid-template-columns: auto auto; gap: 0; margin-top: 8px; border: 1px solid var(--sampanye); }
 .dua-tgl div { padding: 10px 16px; font: 400 16px/1.3 var(--f-judul); color: var(--tinta); }
 .dua-tgl div + div { border-left: 1px solid var(--sampanye); }
@@ -274,7 +309,7 @@ html:not(.mode-edit) .medali.putar { animation: putar 90s linear infinite; }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 30px; align-items: start; }
 .orang .bingkai { width: 100%; max-width: 220px; margin: 0 auto; }
 .orang .foto { aspect-ratio: 3 / 4.4; }
-.orang h3 { position: relative; margin: -22px 0 4px; font: 400 32px/1.1 var(--f-judul); color: var(--zamrud); }
+.orang h3 { position: relative; margin: 16px 0 4px; font: 400 32px/1.1 var(--f-judul); color: var(--zamrud); }
 .orang .nl { font: 600 14px/1.4 var(--f-isi); color: var(--tinta); }
 .orang p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--tinta-2); }
 .orang a { display: inline-block; margin-top: 10px; font: 600 12px/1 var(--f-isi); color: #8a6f43; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }

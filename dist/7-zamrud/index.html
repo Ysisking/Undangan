@@ -139,6 +139,38 @@ html.js.locked:not(.is-opening) .isi { visibility: hidden; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
+/* ===== Bingkai berseni (material nyata) =====
+   .kertas-foto : foto tercetak di kertas bertepi sobek (deckle), berbayang lembut.
+                  Isi: <span class="lembar-kertas"></span><div class="foto" ...></div>
+                  Varian bentuk: .datar (3:2), .persegi (1:1); bawaan tegak (4:5).
+   .selotip     : potongan selotip kertas di sudut foto (.kiri / .kanan).
+   .botani      : ilustrasi botani asli yang menumpang di tepi bingkai.
+   .bingkai-kain: foto berbingkai kain/keramik asli (--tekstur), dengan garis emas di dalam. */
+.kertas-foto { position: relative; aspect-ratio: 4 / 5; filter: drop-shadow(0 12px 18px rgba(40,28,20,.16)) drop-shadow(0 2px 3px rgba(40,28,20,.14)); }
+.kertas-foto.datar { aspect-ratio: 10 / 7; }
+.kertas-foto.persegi { aspect-ratio: 1; }
+.kertas-foto > .lembar-kertas, .kertas-foto > .foto { position: absolute; inset: 0; }
+.kertas-foto > .lembar-kertas { background: var(--warna-kertas, #fffdf8); -webkit-mask: url("../aset/bingkai/sobek-tegak.png") 0 0 / 100% 100% no-repeat; mask: url("../aset/bingkai/sobek-tegak.png") 0 0 / 100% 100% no-repeat; }
+.kertas-foto > .lembar-kertas::after { content: ""; position: absolute; inset: 0; opacity: .5; background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.7), transparent 60%), radial-gradient(ellipse at 80% 90%, rgba(150,120,90,.12), transparent 60%); }
+.kertas-foto > .foto { -webkit-mask: url("../aset/bingkai/sobek-tegak-dalam.png") 0 0 / 100% 100% no-repeat; mask: url("../aset/bingkai/sobek-tegak-dalam.png") 0 0 / 100% 100% no-repeat; }
+.kertas-foto.datar > .lembar-kertas { -webkit-mask-image: url("../aset/bingkai/sobek-datar.png"); mask-image: url("../aset/bingkai/sobek-datar.png"); }
+.kertas-foto.datar > .foto { -webkit-mask-image: url("../aset/bingkai/sobek-datar-dalam.png"); mask-image: url("../aset/bingkai/sobek-datar-dalam.png"); }
+.kertas-foto.persegi > .lembar-kertas { -webkit-mask-image: url("../aset/bingkai/sobek-persegi.png"); mask-image: url("../aset/bingkai/sobek-persegi.png"); }
+.kertas-foto.persegi > .foto { -webkit-mask-image: url("../aset/bingkai/sobek-persegi-dalam.png"); mask-image: url("../aset/bingkai/sobek-persegi-dalam.png"); }
+.kertas-foto > .foto[data-empty]::before { inset: 14%; }
+.selotip { position: absolute; z-index: 2; width: 34%; max-width: 96px; height: 24px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 40%), var(--warna-selotip, rgba(238,226,198,.82));
+  clip-path: polygon(0 8%, 4% 0, 9% 10%, 14% 2%, 19% 9%, 25% 0, 100% 0, 97% 30%, 100% 55%, 96% 80%, 100% 100%, 86% 92%, 74% 100%, 0 100%, 3% 70%, 0 40%);
+  box-shadow: inset 0 0 0 100px rgba(255,255,255,.04); }
+.selotip.kiri { left: -4%; top: 3%; transform: rotate(-38deg); }
+.selotip.kanan { right: -4%; top: 3%; transform: rotate(38deg); }
+.selotip.bawah-kanan { right: -4%; bottom: 4%; transform: rotate(-36deg); }
+.botani { position: absolute; z-index: 3; pointer-events: none; height: auto; filter: drop-shadow(0 6px 8px rgba(40,28,20,.18)); }
+.bingkai-kain { position: relative; padding: 11px; background: var(--tekstur) center / var(--ukuran-tekstur, 240px); box-shadow: 0 16px 34px rgba(0,0,0,.18); }
+.bingkai-kain::after { content: ""; position: absolute; inset: 8px; border: 1.5px solid var(--garis-kain, #e6c88a); border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
+.bingkai-kain > .foto { width: 100%; height: 100%; border-radius: inherit; }
+html.mode-edit .botani, html.mode-edit .selotip { opacity: .55; }
+
 body { background: var(--hijau) var(--butir); color: var(--tinta); font: 400 15px/1.7 var(--f-isi); }
 .dan, .dan-besar, .orang h3, .label-gaya, .salam-tutup, .monogram b i, .kisah h4 { font-style: italic !important; }
 .hijau-latar { background: var(--hijau) var(--butir); color: var(--krem); }
@@ -240,7 +272,15 @@ html.is-opening .sampul { opacity: 0; visibility: hidden; }
 .bingkai-lengkung { position: relative; width: min(300px, 82%); aspect-ratio: 3 / 4; }
 .bingkai-lengkung .foto { position: absolute; inset: 0; border-radius: 999px 999px 0 0; --lb-a: 58%; --lb-b: 100%; background-position: center 25%; }
 .bingkai-lengkung::after { content: ""; position: absolute; inset: -9px -9px 30%; border: 1px solid var(--emas); border-bottom: 0; border-radius: 999px 999px 0 0; pointer-events: none; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
-.orang h3 { position: relative; margin: -46px 0 0; font: italic 400 58px/1 var(--f-tulis); color: var(--hijau); }
+/* karangan daun salam (ilustrasi Köhler 1887) menyilang di kaki lengkung */
+.bingkai-lengkung .botani { width: 40%; bottom: -9%; filter: saturate(.78) brightness(.96) drop-shadow(0 6px 8px rgba(20,40,30,.22)); }
+.bingkai-lengkung .botani.kiri { left: -16%; transform: rotate(-38deg); }
+.bingkai-lengkung .botani.kanan { right: -16%; transform: scaleX(-1) rotate(-38deg); }
+.bingkai-lengkung .foto { -webkit-mask-image: none !important; mask-image: none !important; }
+.bingkai-lengkung::after { inset: -9px -9px -9px !important; -webkit-mask-image: none !important; mask-image: none !important; border-bottom: 1px solid var(--emas) !important; border-radius: 999px 999px 6px 6px !important; }
+.bingkai-lengkung::before { content: ""; position: absolute; inset: -16px -16px -16px; border: 1px solid rgba(196,165,106,.45); border-radius: 999px 999px 10px 10px; pointer-events: none; }
+.bingkai-lengkung .foto { border-radius: 999px 999px 4px 4px !important; }
+.orang h3 { position: relative; margin: 46px 0 0; font: italic 400 58px/1 var(--f-tulis); color: var(--hijau); }
 .pita-nama { margin-top: 12px; font: 600 10px/1 var(--f-label); letter-spacing: .26em; text-transform: uppercase; color: var(--emas); }
 .orang .nl { margin: 6px 0 0; font: 500 19px/1.3 var(--f-judul); color: var(--tinta); }
 .orang p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--tinta-2); }
@@ -265,7 +305,7 @@ html.is-opening .sampul { opacity: 0; visibility: hidden; }
 .acara h3 { margin: 6px 0 2px; font: 400 30px/1.1 var(--f-judul); color: var(--hijau); }
 .acara .jam { font: 600 13px/1.2 var(--f-label); letter-spacing: .14em; color: var(--emas); }
 .acara .tgl { font: italic 400 17px/1.3 var(--f-judul); color: var(--tinta-2); }
-.acara .garis { width: 46px; height: 1px; margin: 8px 0 4px; background: var(--emas); opacity: .6; }
+.acara .garis-pemisah { width: 46px; height: 1px; margin: 8px 0 4px; background: var(--emas); opacity: .6; }
 .acara .tempat { margin: 0; font: 600 15px/1.35 var(--f-isi); color: var(--tinta); }
 .acara .alamat { margin: 0; max-width: 30ch; font-size: 14px; line-height: 1.55; color: var(--tinta-2); white-space: pre-line; }
 .acara .aksi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; margin-top: 14px; }
@@ -480,7 +520,7 @@ html.musik-on .navigasi .tombol-musik i { animation: denyut 2s ease-in-out infin
     <svg class="ranting-emas" data-ranting viewBox="0 0 96 18" aria-hidden="true"></svg>
     <div class="duo">
       <article class="orang" data-reveal="up">
-        <div class="bingkai-lengkung"><div class="foto lebur-b" data-src="$.a.foto" data-zoom></div></div>
+        <div class="bingkai-lengkung"><div class="foto" data-src="$.a.foto" data-zoom></div><img class="botani kiri" src="../aset/bingkai/daun-salam.webp" alt="" aria-hidden="true"><img class="botani kanan" src="../aset/bingkai/daun-salam.webp" alt="" aria-hidden="true"></div>
         <h3 data-k="$.a.panggilan"></h3>
         <div class="nl" data-k="$.a.nama"></div>
         <div class="pita-nama" data-k="$.a.keterangan"></div>
@@ -489,7 +529,7 @@ html.musik-on .navigasi .tombol-musik i { animation: denyut 2s ease-in-out infin
       </article>
       <div class="dan-besar" data-reveal="zoom" aria-hidden="true">&amp;</div>
       <article class="orang" data-reveal="up">
-        <div class="bingkai-lengkung"><div class="foto lebur-b" data-src="$.b.foto" data-zoom></div></div>
+        <div class="bingkai-lengkung"><div class="foto" data-src="$.b.foto" data-zoom></div><img class="botani kiri" src="../aset/bingkai/daun-salam.webp" alt="" aria-hidden="true"><img class="botani kanan" src="../aset/bingkai/daun-salam.webp" alt="" aria-hidden="true"></div>
         <h3 data-k="$.b.panggilan"></h3>
         <div class="nl" data-k="$.b.nama"></div>
         <div class="pita-nama" data-k="$.b.keterangan"></div>
@@ -528,7 +568,7 @@ html.musik-on .navigasi .tombol-musik i { animation: denyut 2s ease-in-out infin
           <h3 data-k=".nama"></h3>
           <div class="jam"><span data-k=".mulai"></span> – <span data-k=".selesai" data-keep>selesai</span> <span data-k=".zona"></span></div>
           <div class="tgl" data-k=".tanggal|panjang"></div>
-          <div class="garis" aria-hidden="true"></div>
+          <div class="garis-pemisah" aria-hidden="true"></div>
           <p class="tempat" data-k=".tempat"></p>
           <p class="alamat" data-k=".alamat"></p>
           <div class="aksi"><a class="btn" data-href=".peta">Lihat Lokasi</a><a class="btn garis" data-gcal>Simpan Tanggal</a></div>

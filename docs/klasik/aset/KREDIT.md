@@ -82,3 +82,16 @@ Rekaman dipotong (maks. ±5 menit), diberi fade, dan dinormalkan volumenya. Judu
 | `contoh-taman.webp` | Wedding couple on a footbridge (Unsplash) |
 | `contoh-rumput.webp` | Couple stands together on grass (Unsplash) |
 | `contoh-tebing.webp` | Wedding couple hug on cliff (Unsplash) |
+
+## Bingkai foto berseni (`bingkai/`)
+
+| Berkas | Sumber | Lisensi | Dipakai di |
+| --- | --- | --- | --- |
+| `mawar-merah-muda.webp` (dipotong dari latar kertas) | Henry Joseph Redouté, "Les Roses – Rosa indica", Cleveland Museum of Art, via Wikimedia Commons | CC0 | Dusty Rose, Mawar Lapang |
+| `mawar-kering.webp` (dipotong) | "Rose herbarium specimen.jpg", via Wikimedia Commons | Domain publik | Surat Kebun, Ivory Minimal, Lengkung Pasir |
+| `daun-salam.webp` (dipotong) | "Laurus nobilis – Köhler's Medizinal-Pflanzen" (1887), via Wikimedia Commons | Domain publik | Zamrud, Sage Eucalyptus |
+| `tekstur-batik.webp` (dipotong, dicerminkan) | "Kain batik Lasem motif Kawung, Flora Batik Tiga Negeri", via Wikimedia Commons | CC BY 4.0 | Sekar Jagad |
+| `tekstur-songket.webp` (dipotong, diwarnai marun-emas) | "Tenunan songket khas Minangkabau", via Wikimedia Commons | Domain publik | Gonjong |
+| `tekstur-keramik.webp`, `pita-kaligrafi.webp` | Dipotong dari `islami-mihrab.webp` (lihat di atas) | CC BY-SA 4.0 | Mihrab |
+| `tekstur-tatahan.webp` | Dipotong dari `wayang-gunungan.webp` | sama dengan berkas asal | Pagelaran |
+| `sobek-*.png` | Masker tepi kertas sobek, dibuat sendiri | bebas dipakai | semua bingkai kertas |

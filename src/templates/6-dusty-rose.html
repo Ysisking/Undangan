@@ -108,12 +108,18 @@ html.is-opening .sampul { transform: translateY(-104%); visibility: hidden; }
 .sampul-dalam { width: 100%; max-width: 380px; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity .5s, transform .8s; }
 html.is-opening .sampul-dalam { opacity: 0; transform: translateY(-20px); }
 .sampul .pengantar { margin: 0; font: italic 400 15px/1.4 var(--f-judul); color: var(--tinta-2); }
-.oval { position: relative; width: min(330px, 86vw); aspect-ratio: 4 / 5; margin-top: 18px; }
-.oval .foto { position: absolute; inset: 0; border-radius: 50%; background-position: center 30%; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 66%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 66%, transparent 100%); }
+.oval { position: relative; width: min(268px, 68vw); margin-top: 26px; transform: rotate(-3deg); --warna-kertas: #fffdfa; }
+.oval .botani.a { width: 150px; right: -66px; top: -46px; transform: rotate(14deg); }
+.oval .botani.b { width: 112px; left: -54px; bottom: -36px; transform: scaleX(-1) rotate(160deg); }
+/* Bingkai kertas cat air bertepi sobek + mawar lukisan Redouté (1817-1824) */
+.bingkai-mawar { position: relative; --warna-kertas: #fffdfa; }
+.bingkai-mawar .botani.a { width: 46%; right: -18%; top: -9%; transform: rotate(16deg); }
+.bingkai-mawar .botani.b { width: 34%; left: -14%; bottom: -8%; transform: scaleX(-1) rotate(158deg); }
+.oval-lama .foto { position: absolute; inset: 0; border-radius: 50%; background-position: center 30%; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 66%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 66%, transparent 100%); }
 .oval .mawar { position: absolute; left: -46px; bottom: -40px; width: 110px; height: 150px; }
 .sampul .oval .mawar path { animation: gambar 3s cubic-bezier(.45,.05,.3,1) .3s both; }
 @keyframes gambar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.label { position: relative; margin: -34px 0 0; font: 400 10px/1 var(--f-isi); letter-spacing: .4em; text-transform: uppercase; color: var(--tinta-2); padding-left: .4em; }
+.label { position: relative; margin: 30px 0 0; font: 400 10px/1 var(--f-isi); letter-spacing: .4em; text-transform: uppercase; color: var(--tinta-2); padding-left: .4em; }
 .nama-tulis { margin: 6px 0 0; font: 400 clamp(54px, 16vw, 66px)/1 var(--f-tulis); color: var(--tinta); }
 .baris-tgl { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; font: 400 14px/1 var(--f-judul); letter-spacing: .16em; color: var(--tinta-2); text-transform: uppercase; }
 .baris-tgl b { font-weight: 400; font-size: 26px; letter-spacing: 0; color: var(--tinta); }
@@ -136,18 +142,19 @@ html.is-opening .sampul-dalam { opacity: 0; transform: translateY(-20px); }
 
 /* Hero */
 .hero { padding-top: 64px; }
-.lengkung { position: relative; width: min(320px, 84vw); aspect-ratio: 3 / 4; margin: 26px auto 0; }
-.lengkung .foto { position: absolute; inset: 0; border-radius: 999px 999px 0 0; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
-.lengkung::after { content: ""; position: absolute; inset: -9px -9px 34%; border: 1px solid var(--garis); border-bottom: 0; border-radius: 999px 999px 0 0; pointer-events: none; }
-.hero .nama-tulis { position: relative; margin-top: -44px; }
+.lengkung { width: min(290px, 74vw); margin: 34px auto 0; transform: rotate(2deg); }
+.hero .nama-tulis { position: relative; margin-top: 30px; }
 
 /* Kutipan */
 .kutipan { max-width: 30ch; margin: 18px auto 0; font: italic 400 17px/1.65 var(--f-judul); color: var(--tinta); text-wrap: pretty; }
 
 /* Mempelai */
 .orang { display: flex; flex-direction: column; align-items: center; }
-.orang .foto { width: min(280px, 76vw); aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
-.orang h3 { position: relative; margin: -30px 0 0; font: 400 56px/1 var(--f-tulis); }
+.orang .bingkai-mawar { width: min(250px, 66vw); transform: rotate(-2.5deg); }
+.orang:nth-of-type(2) .bingkai-mawar { transform: rotate(2.5deg); }
+.orang:nth-of-type(2) .botani.a { right: auto; left: -18%; transform: scaleX(-1) rotate(16deg); }
+.orang:nth-of-type(2) .botani.b { left: auto; right: -14%; transform: rotate(158deg); }
+.orang h3 { position: relative; margin: 26px 0 0; font: 400 56px/1 var(--f-tulis); }
 .orang .nl { margin: 4px 0 0; font: 400 16px/1.3 var(--f-judul); letter-spacing: .03em; }
 .orang p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--tinta-2); }
 .orang a { margin-top: 10px; font-size: 12px; letter-spacing: .06em; color: var(--mawar-tua); text-decoration: none; border-bottom: 1px solid var(--garis); padding-bottom: 2px; }
@@ -191,11 +198,16 @@ html.is-opening .sampul-dalam { opacity: 0; transform: translateY(-20px); }
 .kisah p { margin: 4px 0 0; font-size: 13.5px; color: var(--tinta-2); }
 
 /* Galeri */
-.galeri { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 26px; }
-.galeri .foto { aspect-ratio: 3 / 4; }
-.galeri .foto:nth-of-type(1) { grid-row: span 2; aspect-ratio: auto; border-radius: 999px 999px 0 0; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
-.galeri .foto:nth-of-type(4) { border-radius: 50%; }
-.galeri .foto:nth-of-type(6n) { grid-column: span 2; aspect-ratio: 16 / 10; }
+.galeri { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; margin-top: 30px; padding-inline: 4px; --warna-kertas: #fffdfa; }
+.galeri .kertas-foto:nth-of-type(4n+1) { transform: rotate(-2.5deg); }
+.galeri .kertas-foto:nth-of-type(4n+2) { transform: rotate(2deg) translateY(14px); }
+.galeri .kertas-foto:nth-of-type(4n+3) { transform: rotate(1.5deg); }
+.galeri .kertas-foto:nth-of-type(4n) { transform: rotate(-1.8deg) translateY(14px); }
+.galeri .kertas-foto:nth-of-type(3n+3) { grid-column: span 2; aspect-ratio: 10 / 7; width: 86%; justify-self: center; }
+.galeri .kertas-foto:nth-of-type(3n+3) > .lembar-kertas { -webkit-mask-image: url("../aset/bingkai/sobek-datar.png"); mask-image: url("../aset/bingkai/sobek-datar.png"); }
+.galeri .kertas-foto:nth-of-type(3n+3) > .foto { -webkit-mask-image: url("../aset/bingkai/sobek-datar-dalam.png"); mask-image: url("../aset/bingkai/sobek-datar-dalam.png"); }
+.galeri .selotip { --warna-selotip: rgba(226,196,190,.78); }
+.galeri .kertas-foto:nth-of-type(even) .selotip { left: auto; right: -4%; transform: rotate(38deg); }
 .video-bingkai { margin-top: 18px; padding: 6px; border: 1px solid var(--garis); }
 
 /* RSVP */
@@ -258,8 +270,11 @@ html.musik-on .musik::after { opacity: 0; }
 <section class="sampul" aria-label="Sampul undangan">
   <div class="sampul-dalam">
     <p class="pengantar" data-k="sampul.pembuka"></p>
-    <div class="oval">
+    <div class="oval kertas-foto">
+      <span class="lembar-kertas"></span>
       <div class="foto" data-src="sampul.foto" data-ph="Foto pasangan"></div>
+      <img class="botani a" src="../aset/bingkai/mawar-merah-muda.webp" alt="" aria-hidden="true">
+      <img class="botani b" src="../aset/bingkai/mawar-merah-muda.webp" alt="" aria-hidden="true">
     </div>
     <p class="label" data-k="sampul.label"></p>
     <h1 class="nama-tulis" data-k="$.pasangan"></h1>
@@ -273,8 +288,11 @@ html.musik-on .musik::after { opacity: 0; }
   <!-- Hero -->
   <section class="bagian hero" id="beranda">
     <p class="kecil" data-reveal>The Wedding of</p>
-    <div class="lengkung" data-reveal="up">
+    <div class="lengkung kertas-foto bingkai-mawar" data-reveal="up">
+      <span class="lembar-kertas"></span>
       <div class="foto" data-src="sampul.foto" data-ph="Foto pasangan" data-zoom></div>
+      <img class="botani a" src="../aset/bingkai/mawar-merah-muda.webp" alt="" aria-hidden="true">
+      <img class="botani b" src="../aset/bingkai/mawar-merah-muda.webp" alt="" aria-hidden="true">
     </div>
     <h2 class="nama-tulis" data-reveal data-k="$.pasangan"></h2>
     <div class="baris-tgl" data-reveal><span data-k="tanggalUtama|hari"></span><i></i><b data-k="tanggalUtama|tgl1"></b><i></i><span><span data-k="tanggalUtama|bulan"></span> <span data-k="tanggalUtama|tahun"></span></span></div>
@@ -293,7 +311,7 @@ html.musik-on .musik::after { opacity: 0; }
     <p class="kecil" data-reveal>Mempelai</p>
     <p class="teks" data-reveal data-k="pembuka.teks" style="margin-bottom:34px"></p>
     <article class="orang" data-reveal="up">
-      <div class="foto" data-src="$.a.foto" data-ph="Foto" data-zoom></div>
+      <div class="kertas-foto bingkai-mawar"><span class="lembar-kertas"></span><div class="foto" data-src="$.a.foto" data-ph="Foto" data-zoom></div><img class="botani a" src="../aset/bingkai/mawar-merah-muda.webp" alt="" aria-hidden="true"><img class="botani b" src="../aset/bingkai/mawar-merah-muda.webp" alt="" aria-hidden="true"></div>
       <h3 data-k="$.a.panggilan"></h3>
       <div class="nl" data-k="$.a.nama"></div>
       <p><span data-k="$.a.keterangan"></span> <span data-k="$.a.ayah"></span> &amp; <span data-k="$.a.ibu"></span></p>
@@ -301,7 +319,7 @@ html.musik-on .musik::after { opacity: 0; }
     </article>
     <svg class="mawar pemisah" viewBox="0 0 100 130" data-reveal aria-hidden="true"><path pathLength="1" d="M50 40 c-6 0 -8 -8 -2 -10 c8 -3 14 6 8 12 c-8 8 -22 2 -22 -10 c0 -14 18 -20 28 -12 c10 8 6 26 -8 30 c-14 4 -28 -6 -28 -20"/><path pathLength="1" style="--pd:.5s" d="M22 30 c-4 10 0 22 10 28 M70 30 c6 10 4 24 -6 30"/><path pathLength="1" style="--pd:.9s" d="M48 62 C46 80 50 100 46 128"/><path pathLength="1" style="--pd:1.3s" d="M47 86 c-10 -6 -20 -4 -24 4 c8 4 18 4 24 -4"/><path pathLength="1" style="--pd:1.5s" d="M48 104 c8 -8 18 -8 24 -2 c-8 6 -18 8 -24 2"/></svg>
     <article class="orang" data-reveal="up">
-      <div class="foto" data-src="$.b.foto" data-ph="Foto" data-zoom></div>
+      <div class="kertas-foto bingkai-mawar"><span class="lembar-kertas"></span><div class="foto" data-src="$.b.foto" data-ph="Foto" data-zoom></div><img class="botani a" src="../aset/bingkai/mawar-merah-muda.webp" alt="" aria-hidden="true"><img class="botani b" src="../aset/bingkai/mawar-merah-muda.webp" alt="" aria-hidden="true"></div>
       <h3 data-k="$.b.panggilan"></h3>
       <div class="nl" data-k="$.b.nama"></div>
       <p><span data-k="$.b.keterangan"></span> <span data-k="$.b.ayah"></span> &amp; <span data-k="$.b.ibu"></span></p>
@@ -357,7 +375,7 @@ html.musik-on .musik::after { opacity: 0; }
     <p class="kecil" data-reveal>Galeri</p>
     <h2 class="judul" data-reveal>Potret kami</h2>
     <div class="galeri" data-each="galeri">
-      <template><div class="foto" data-src=".src" data-attr="data-ph=$n;data-caption=.ket" data-zoom data-reveal="up" style="--d:calc(var(--i) * 70ms)"></div></template>
+      <template><figure class="kertas-foto" data-reveal="up" style="margin:0;--d:calc(var(--i) * 70ms)"><span class="lembar-kertas"></span><div class="foto" data-src=".src" data-attr="data-ph=$n;data-caption=.ket" data-zoom></div><span class="selotip kiri"></span></figure></template>
     </div>
     <div class="video-bingkai" data-if="video" data-video></div>
   </section>

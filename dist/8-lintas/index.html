@@ -137,6 +137,38 @@ html.js.locked:not(.is-opening) .isi { visibility: hidden; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
+/* ===== Bingkai berseni (material nyata) =====
+   .kertas-foto : foto tercetak di kertas bertepi sobek (deckle), berbayang lembut.
+                  Isi: <span class="lembar-kertas"></span><div class="foto" ...></div>
+                  Varian bentuk: .datar (3:2), .persegi (1:1); bawaan tegak (4:5).
+   .selotip     : potongan selotip kertas di sudut foto (.kiri / .kanan).
+   .botani      : ilustrasi botani asli yang menumpang di tepi bingkai.
+   .bingkai-kain: foto berbingkai kain/keramik asli (--tekstur), dengan garis emas di dalam. */
+.kertas-foto { position: relative; aspect-ratio: 4 / 5; filter: drop-shadow(0 12px 18px rgba(40,28,20,.16)) drop-shadow(0 2px 3px rgba(40,28,20,.14)); }
+.kertas-foto.datar { aspect-ratio: 10 / 7; }
+.kertas-foto.persegi { aspect-ratio: 1; }
+.kertas-foto > .lembar-kertas, .kertas-foto > .foto { position: absolute; inset: 0; }
+.kertas-foto > .lembar-kertas { background: var(--warna-kertas, #fffdf8); -webkit-mask: url("../aset/bingkai/sobek-tegak.png") 0 0 / 100% 100% no-repeat; mask: url("../aset/bingkai/sobek-tegak.png") 0 0 / 100% 100% no-repeat; }
+.kertas-foto > .lembar-kertas::after { content: ""; position: absolute; inset: 0; opacity: .5; background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.7), transparent 60%), radial-gradient(ellipse at 80% 90%, rgba(150,120,90,.12), transparent 60%); }
+.kertas-foto > .foto { -webkit-mask: url("../aset/bingkai/sobek-tegak-dalam.png") 0 0 / 100% 100% no-repeat; mask: url("../aset/bingkai/sobek-tegak-dalam.png") 0 0 / 100% 100% no-repeat; }
+.kertas-foto.datar > .lembar-kertas { -webkit-mask-image: url("../aset/bingkai/sobek-datar.png"); mask-image: url("../aset/bingkai/sobek-datar.png"); }
+.kertas-foto.datar > .foto { -webkit-mask-image: url("../aset/bingkai/sobek-datar-dalam.png"); mask-image: url("../aset/bingkai/sobek-datar-dalam.png"); }
+.kertas-foto.persegi > .lembar-kertas { -webkit-mask-image: url("../aset/bingkai/sobek-persegi.png"); mask-image: url("../aset/bingkai/sobek-persegi.png"); }
+.kertas-foto.persegi > .foto { -webkit-mask-image: url("../aset/bingkai/sobek-persegi-dalam.png"); mask-image: url("../aset/bingkai/sobek-persegi-dalam.png"); }
+.kertas-foto > .foto[data-empty]::before { inset: 14%; }
+.selotip { position: absolute; z-index: 2; width: 34%; max-width: 96px; height: 24px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 40%), var(--warna-selotip, rgba(238,226,198,.82));
+  clip-path: polygon(0 8%, 4% 0, 9% 10%, 14% 2%, 19% 9%, 25% 0, 100% 0, 97% 30%, 100% 55%, 96% 80%, 100% 100%, 86% 92%, 74% 100%, 0 100%, 3% 70%, 0 40%);
+  box-shadow: inset 0 0 0 100px rgba(255,255,255,.04); }
+.selotip.kiri { left: -4%; top: 3%; transform: rotate(-38deg); }
+.selotip.kanan { right: -4%; top: 3%; transform: rotate(38deg); }
+.selotip.bawah-kanan { right: -4%; bottom: 4%; transform: rotate(-36deg); }
+.botani { position: absolute; z-index: 3; pointer-events: none; height: auto; filter: drop-shadow(0 6px 8px rgba(40,28,20,.18)); }
+.bingkai-kain { position: relative; padding: 11px; background: var(--tekstur) center / var(--ukuran-tekstur, 240px); box-shadow: 0 16px 34px rgba(0,0,0,.18); }
+.bingkai-kain::after { content: ""; position: absolute; inset: 8px; border: 1.5px solid var(--garis-kain, #e6c88a); border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
+.bingkai-kain > .foto { width: 100%; height: 100%; border-radius: inherit; }
+html.mode-edit .botani, html.mode-edit .selotip { opacity: .55; }
+
 body { background: var(--navy); color: var(--tinta); font: 300 15.5px/1.65 var(--f-isi); }
 .kertas { background: var(--kertas) var(--serat); color: var(--tinta); }
 
@@ -313,10 +345,14 @@ html.is-open .sampul { visibility: hidden; }
 .leg p { margin: 0; font-size: 14.5px; color: rgba(242,237,227,.72); white-space: pre-line; }
 
 /* Galeri */
-.galeri { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
-.galeri .foto { aspect-ratio: 3 / 4; border-radius: 14px; }
-.galeri > :nth-child(3n+1) { grid-column: span 2; }
+.galeri { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; margin-top: 28px; padding-inline: 4px; }
+/* foto instan berbingkai putih, ditempel selotip seperti di jurnal perjalanan */
+.galeri figure { position: relative; padding: 8px 8px 30px; background: #fbfaf6; box-shadow: 0 1px 2px rgba(0,0,0,.25), 0 14px 26px rgba(0,0,0,.28); transform: rotate(-2deg); }
+.galeri figure:nth-child(even) { transform: rotate(2.2deg) translateY(10px); }
+.galeri .foto { aspect-ratio: 3 / 4; border-radius: 1px; }
+.galeri > :nth-child(3n+1) { grid-column: span 2; width: 88%; justify-self: center; transform: rotate(-1deg); }
 .galeri > :nth-child(3n+1) .foto { aspect-ratio: 16 / 10; }
+.galeri .selotip { left: 50%; top: -12px; width: 70px; transform: translateX(-50%) rotate(-4deg); --warna-selotip: rgba(232,222,196,.85); }
 .video-bingkai { margin-top: 16px; border-radius: 14px; overflow: hidden; }
 
 /* RSVP */
@@ -572,7 +608,7 @@ html.musik-on .navigasi .ik-putar { display: none; }
     <p class="kecil" data-reveal>Album</p>
     <h2 class="judul" data-reveal>Potret Perjalanan</h2>
     <div class="galeri" data-each="galeri">
-      <template><figure style="margin:0" data-reveal="up"><div class="foto" data-src=".src" data-attr="data-caption=.ket" data-zoom></div></figure></template>
+      <template><figure style="margin:0" data-reveal="up"><div class="foto" data-src=".src" data-attr="data-caption=.ket" data-zoom></div><span class="selotip"></span></figure></template>
     </div>
     <div class="video-bingkai" data-if="video" data-video></div>
   </section>
