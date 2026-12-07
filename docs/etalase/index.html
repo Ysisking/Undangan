@@ -104,29 +104,50 @@ main { padding-block: 34px 70px; }
 @media (max-width: 520px) { .rak { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; } }
 .kartu { position: relative; display: grid; align-content: start; gap: 10px; min-width: 0; animation: muncul .6s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i, 0) * 40ms); }
 @keyframes muncul { from { opacity: 0; transform: translateY(16px); } }
-.kartu .lembar { position: relative; display: block; width: 100%; aspect-ratio: 480 / 935; padding: 0; border: 0; border-radius: 22px; overflow: hidden; background: #1b1b1b; text-align: left; color: #fff; isolation: isolate;
-  box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 14px 30px rgba(17,17,17,.16); transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s; }
-.kartu .lembar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; z-index: -3; }
+/* Sampul kartu: foto produk ponsel asli. Ponsel berbingkai logam di atas alas kain,
+   disinari dari kiri atas, dengan bayangan lembut, pantulan kaca, dan layar yang bergulir. */
+.kartu .lembar { position: relative; display: block; width: 100%; aspect-ratio: 5 / 6.6; padding: 0; border: 0; border-radius: 20px; overflow: hidden; background: #d9d3cc; text-align: left; color: #fff; isolation: isolate; perspective: 900px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 12px 26px rgba(17,17,17,.12); transition: box-shadow .45s; }
+/* alas: warna diambil dari desainnya sendiri (foto pratinjau dikaburkan), ditimpa tekstur kain */
+.kartu .alas { position: absolute; inset: -18%; z-index: -4; width: 136%; height: 136%; object-fit: cover; filter: blur(22px) saturate(.75) brightness(1.08); transform: scale(1.1); }
+.kartu .lembar::before { content: ""; position: absolute; inset: 0; z-index: -3; pointer-events: none;
+  background: radial-gradient(ellipse 90% 70% at 18% 8%, rgba(255,255,255,.7), transparent 60%), radial-gradient(ellipse 120% 90% at 50% 50%, transparent 50%, rgba(0,0,0,.6) 100%), url("../klasik/aset/bingkai/tekstur-kelir.webp") center / 220px;
+  mix-blend-mode: soft-light; opacity: .7; }
+/* bayangan ponsel di alas */
+.kartu .lembar::after { content: ""; position: absolute; z-index: -2; left: 27%; right: 15%; bottom: 3.5%; height: 9%; border-radius: 50%; background: rgba(20,14,10,.5); filter: blur(12px); transform: skewX(-18deg); pointer-events: none; transition: transform .45s, opacity .45s; }
+.kartu .hp { position: absolute; left: 50%; top: 6%; height: 86%; aspect-ratio: 480 / 980; transform: translateX(-50%) rotateY(-9deg) rotateX(3deg) rotateZ(1.2deg); transform-style: preserve-3d; transition: transform .55s cubic-bezier(.2,.8,.2,1);
+  padding: 3.4% 3.6%; border-radius: 15% / 7.2%; background: linear-gradient(120deg, #5b5c60 0%, #1d1d20 14%, #0c0c0d 50%, #232326 86%, #6a6b70 100%);
+  box-shadow: inset 0 0 0 1.2px rgba(255,255,255,.28), inset 0 0 0 2.6px #050505, 0 1px 0 rgba(255,255,255,.35), 10px 18px 26px rgba(20,14,10,.38), 22px 34px 50px rgba(20,14,10,.22); }
+.kartu:nth-child(even) .hp { transform: translateX(-50%) rotateY(8deg) rotateX(3deg) rotateZ(-1.2deg); }
+.kartu .hp .tb { position: absolute; width: 1.6%; border-radius: 2px; background: linear-gradient(90deg, #2a2a2d, #6e6f73 60%, #2a2a2d); }
+.kartu .hp .tb.kanan { right: -1.2%; top: 26%; height: 13%; }
+.kartu .hp .tb.kiri { left: -1.2%; top: 20%; height: 6%; box-shadow: 0 3.2em 0 #3a3a3d; }
+.kartu .layar { position: relative; display: block; width: 100%; height: 100%; border-radius: 12.4% / 6%; overflow: hidden; background: #000; isolation: isolate; }
+.kartu .layar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; z-index: -3; }
+/* pulau kamera + pantulan kaca */
+.kartu .layar::before { content: ""; position: absolute; z-index: 2; left: 50%; top: 2.2%; width: 30%; height: 3.4%; margin-left: -15%; border-radius: 99px; background: #050505; box-shadow: inset -6px 0 0 -3px #13161f; }
+.kartu .layar::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(112deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.08) 34%, transparent 34.5%, transparent 70%, rgba(255,255,255,.06) 100%); }
 /* pratinjau bergulir: sampul lalu isi undangan, pelan-pelan dari atas ke bawah */
 .kartu .gulir { position: absolute; inset: 0; z-index: -2; background: var(--gulir) 50% 0 / 100% auto no-repeat; opacity: 0; transition: opacity .6s; }
 .kartu.siap .gulir { opacity: 1; }
 .kartu.jalan .gulir { animation: gulir 18s cubic-bezier(.45,0,.55,1) infinite alternate; }
 .kartu:hover .gulir { animation-duration: 9s; }
 @keyframes gulir { 0%, 14% { background-position: 50% 0; } 86%, 100% { background-position: 50% 100%; } }
-.kartu .lembar::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(0,0,0,.42) 0%, transparent 18%, transparent 52%, rgba(0,0,0,.55) 72%, rgba(0,0,0,.88) 100%); }
-.kartu .atas-kartu { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.kartu .atas-kartu { position: absolute; z-index: 3; left: 10px; right: 10px; top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 .lencana { display: inline-flex; align-items: center; gap: 5px; min-height: 24px; padding: 0 9px; border-radius: 999px; font: 600 10.5px/1 var(--f); letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .lencana.kat { min-width: 0; background: rgba(255,255,255,.88); color: var(--tinta); }
 .lencana.musik { flex: none; background: rgba(17,17,17,.55); color: #fff; }
 .lencana.musik i { display: inline-block; width: 2px; height: 9px; border-radius: 2px; background: #fff; transform-origin: 50% 100%; animation: eq 1s ease-in-out infinite; }
 .lencana.musik i:nth-child(2) { animation-delay: -.35s; } .lencana.musik i:nth-child(3) { animation-delay: -.7s; margin-right: 2px; }
 @keyframes eq { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
-.kartu .tirai { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 14px 14px; }
-.kartu .no { display: block; font: 700 10.5px/1 var(--f); letter-spacing: .18em; color: #ffb59f; font-variant-numeric: tabular-nums; }
-.kartu h3 { margin: 6px 0 3px; font: 800 clamp(18px, 4.6vw, 22px)/1.1 var(--f); letter-spacing: -.02em; color: #fff; overflow-wrap: anywhere; text-shadow: 0 1px 12px rgba(0,0,0,.4); }
-.kartu p { margin: 0; font-size: 12.5px; line-height: 1.35; color: rgba(255,255,255,.82); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.kartu:hover .lembar, .kartu:focus-within .lembar { transform: translateY(-5px); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 24px 46px rgba(17,17,17,.26); }
+.kartu .tirai { display: block; padding: 2px 4px 0; }
+.kartu .no { display: block; font: 700 10.5px/1 var(--f); letter-spacing: .18em; color: var(--aksen); font-variant-numeric: tabular-nums; }
+.kartu h3 { margin: 6px 0 3px; font: 800 clamp(17px, 4.4vw, 21px)/1.1 var(--f); letter-spacing: -.02em; color: var(--tinta); overflow-wrap: anywhere; }
+.kartu p { margin: 0; font-size: 12.5px; line-height: 1.35; color: var(--redup); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.kartu:hover .lembar, .kartu:focus-within .lembar { box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 20px 40px rgba(17,17,17,.2); }
+.kartu:hover .hp, .kartu:focus-within .hp { transform: translateX(-50%) translateY(-3%) rotateY(0) rotateX(0) rotateZ(0); }
+.kartu:hover .lembar::after { transform: skewX(-8deg) scale(.92); opacity: .75; }
+@media (prefers-reduced-motion: reduce) { .kartu .hp, .kartu:nth-child(even) .hp { transition: none; } }
 .kartu .aksi-kartu { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
 .kartu .aksi-kartu > * { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 8px; border-radius: 999px; font: 600 13px/1 var(--f); text-decoration: none; white-space: nowrap; transition: background .2s, border-color .2s, transform .15s; }
 .kartu .aksi-kartu > :active { transform: scale(.97); }
@@ -352,10 +373,11 @@ body.terkunci .wa-chat { display: none; }
     const ikonWa = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 32 32'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = `<path d="${IKON_WA}"/>`; return s; };
     const el = h('article', { class: 'kartu', style: { '--i': i }, 'data-gulir': t.gulir ? AKAR + t.gulir : null },
       h('button', { class: 'lembar', type: 'button', 'aria-label': `${t.nama}. ${t.slogan}. Lihat demo.`, onclick: () => bukaDetail(t.key) },
-        h('img', { src: AKAR + t.gambar, alt: '', loading: 'lazy', width: 480, height: 935 }),
-        h('span', { class: 'gulir', 'aria-hidden': 'true' }),
-        h('span', { class: 'atas-kartu' }, h('span', { class: 'lencana kat', text: ({ adat: 'Adat', islami: 'Islami', elegan: 'Elegan', kreatif: 'Kreatif', bebas: 'Susun bebas' })[t.kat[0]] || K.namaKategori(t.kat[0]) }), h('span', { class: 'lencana musik' }, h('i'), h('i'), h('i'), 'Musik')),
-        h('span', { class: 'tirai' }, h('span', { class: 'no', text: 'NO. ' + no }), h('h3', { text: t.nama }), h('p', { text: t.slogan }))),
+        h('img', { class: 'alas', src: AKAR + t.gambar, alt: '', loading: 'lazy', width: 480, height: 935 }),
+        h('span', { class: 'hp', 'aria-hidden': 'true' }, h('i', { class: 'tb kiri' }), h('i', { class: 'tb kanan' }),
+          h('span', { class: 'layar' }, h('img', { src: AKAR + t.gambar, alt: '', loading: 'lazy', width: 480, height: 935 }), h('span', { class: 'gulir' }))),
+        h('span', { class: 'atas-kartu' }, h('span', { class: 'lencana kat', text: ({ adat: 'Adat', islami: 'Islami', elegan: 'Elegan', kreatif: 'Kreatif', bebas: 'Susun bebas' })[t.kat[0]] || K.namaKategori(t.kat[0]) }), h('span', { class: 'lencana musik' }, h('i'), h('i'), h('i'), 'Musik'))),
+      h('div', { class: 'tirai' }, h('span', { class: 'no', text: 'NO. ' + no }), h('h3', { text: t.nama }), h('p', { text: t.slogan })),
       h('div', { class: 'aksi-kartu' },
         h('button', { class: 'demo', type: 'button', onclick: () => bukaDetail(t.key), text: 'Lihat demo' }),
         wa ? h('a', { class: 'pesan', href: wa, target: '_blank', rel: 'noopener', 'aria-label': 'Pesan desain ' + t.nama + ' lewat WhatsApp' }, ikonWa(), 'Pesan') : null));

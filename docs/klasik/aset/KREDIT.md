@@ -10,6 +10,10 @@ mengikuti lisensi foto aslinya.
 | `wayang-arjuna.webp` (dibalik kiri–kanan) | "COLLECTIE TROPENMUSEUM Wajangpop voorstellende Arjuna TMnr 3582-32", Tropenmuseum (Nationaal Museum van Wereldculturen), via Wikimedia Commons | CC BY-SA 3.0 |
 | `wayang-sumbadra.webp` | "COLLECTIE TROPENMUSEUM Wajangpop voorstellende Sumbadra TMnr 3582-36", Tropenmuseum (Nationaal Museum van Wereldculturen), via Wikimedia Commons | CC BY-SA 3.0 |
 | `wayang-gunungan.webp` | "Wayang Kulit; Kayonan (tree of life), Arjuna and Sumbadra from Java", oleh Hiart, via Wikimedia Commons | CC0 (domain publik) |
+| `wayang-arjuna-bayang.webp` (siluet berukir, dibalik kiri–kanan) | "COLLECTIE TROPENMUSEUM Wajangpop voorstellende Arjuna TMnr 4670-3", Tropenmuseum (Nationaal Museum van Wereldculturen), via Wikimedia Commons | CC BY-SA 3.0 |
+| `wayang-sumbadra-bayang.webp` (siluet berukir) | "COLLECTIE TROPENMUSEUM Wajangpop voorstellende Sumbadra TMnr 3582-36", Tropenmuseum, via Wikimedia Commons | CC BY-SA 3.0 |
+| `wayang-gunungan-emas.webp` (warna dihangatkan) | "COLLECTIE TROPENMUSEUM Wajangfiguur met twee slangen dat als pauzefiguur fungeert TMnr 2267-176", Tropenmuseum, via Wikimedia Commons | CC BY-SA 3.0 |
+| `bingkai/tekstur-kelir.webp` | Tekstur kain kelir, dibuat sendiri | bebas dipakai |
 
 CC BY-SA 3.0 mewajibkan pencantuman kredit. Karena itu template Pagelaran
 menampilkan baris kredit (`wayang.kredit`) di bagian bawah undangan. Hapus

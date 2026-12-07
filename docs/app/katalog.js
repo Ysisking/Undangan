@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   // Naikkan setiap kali gambar pratinjau dibuat ulang, supaya peramban tidak memakai gambar lama.
-  const VERSI = '20261207a';
+  const VERSI = '20261207b';
   const klasik = (key, nama, kat, slogan, ket, fitur) => ({ key, nama, kat, slogan, ket, fitur, jenis: 'desain', demo: `klasik/${key}/`, gambar: `klasik/pratinjau/${key}.jpg?v=${VERSI}`, gulir: `klasik/pratinjau/gulir/${key}.webp?v=${VERSI}` });
   const studio = (preset, nama, kat, slogan, ket) => ({ key: 'studio-' + preset, nama, kat: kat.concat('bebas'), slogan, ket, fitur: ['Bagian bisa ditambah, dihapus, dan diurutkan', 'Bentuk bingkai foto dan ornamen bisa dipilih', 'Warna dan huruf bebas diganti', 'RSVP, ucapan, amplop digital'], jenis: 'bebas', demo: `?u=contoh&t=${preset}`, gambar: `klasik/pratinjau/studio-${preset}.jpg?v=${VERSI}`, gulir: `klasik/pratinjau/gulir/studio-${preset}.webp?v=${VERSI}` });
 
@@ -24,7 +24,7 @@
     ],
     template: [
       klasik('11-wayang', 'Pagelaran', ['adat', 'kreatif'], 'Pertunjukan wayang kulit Jawa',
-        'Kelir disinari blencong, gunungan dicabut saat undangan dibuka, lalu wayang Arjuna dan Sumbadra tampil di layar.',
+        'Kelir jingga disinari blencong dari belakang. Siluet wayang berukir Arjuna dan Sumbadra bergerak seperti dimainkan dalang, mengapit gunungan yang berpijar.',
         ['Foto wayang kulit asli', 'Weton dihitung otomatis', 'Hitung mundur di bilah saron yang bisa ditabuh', 'Rangkaian upacara adat beserta maknanya', 'Aksara Jawa dan iringan bernuansa gamelan']),
       klasik('7-zamrud', 'Zamrud', ['elegan', 'islami'], 'Hijau zamrud dan emas',
         'Monogram berbingkai laurel, lencana ikon acara, kalender, susunan acara, dan pemutar musik di dok bawah.',
