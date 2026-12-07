@@ -14,6 +14,7 @@
   },
   "langit": {
     "bulan": "../aset/bulan.webp",
+    "busana": "../aset/contoh-tebing.webp",
     "penutup": "../aset/contoh-galeri-6.webp"
   },
   "pembuka": {
@@ -64,6 +65,50 @@
       "catatan": "Busana formal, warna gelap"
     }
   ],
+  "rundown": [
+    {
+      "jam": "16.00",
+      "acara": "Upacara pernikahan",
+      "ket": "Janji suci saat matahari mulai turun."
+    },
+    {
+      "jam": "17.30",
+      "acara": "Ramah tamah",
+      "ket": "Minuman hangat dan foto bersama di taman."
+    },
+    {
+      "jam": "19.00",
+      "acara": "Resepsi malam",
+      "ket": "Makan malam di bawah bintang."
+    },
+    {
+      "jam": "21.00",
+      "acara": "Dansa pertama",
+      "ket": "Lagu yang sama sejak 2016."
+    }
+  ],
+  "dresscode": {
+    "judul": "Dress code",
+    "teks": "Formal malam. Kami akan senang bila Anda mengenakan nuansa berikut.",
+    "warna": [
+      {
+        "nama": "Zamrud",
+        "warna": "#1c4a3d"
+      },
+      {
+        "nama": "Sage",
+        "warna": "#8fa898"
+      },
+      {
+        "nama": "Greige",
+        "warna": "#d9d0c3"
+      },
+      {
+        "nama": "Gading",
+        "warna": "#f4efe6"
+      }
+    ]
+  },
   "kisah": [
     {
       "tahun": "2016",

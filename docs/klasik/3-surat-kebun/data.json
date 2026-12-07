@@ -10,15 +10,18 @@
   },
   "sampul": {
     "label": "Undangan Pernikahan",
-    "foto": "../aset/contoh-taman.webp"
+    "foto": "../aset/contoh-pasangan.webp"
   },
   "suasana": {
+    "pembuka": "../aset/contoh-galeri-4.webp",
+    "busana": "../aset/contoh-tebing.webp",
     "penutup": "../aset/contoh-galeri-6.webp"
   },
   "pembuka": {
+    "sapaan": "Keluarga dan sahabat terkasih,",
     "kutipan": "Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang telah dipersatukan Allah, tidak boleh diceraikan manusia.",
     "sumber": "Matius 19:6",
-    "teks": "Dengan sukacita kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberkati pernikahan kami."
+    "teks": "Dengan sukacita kami mengundang Bapak/Ibu/Saudara/i untuk hadir, berbagi kebahagiaan, dan menjadi bagian dari awal kisah keluarga kami."
   },
   "mempelai": {
     "urutan": "pria-dulu",
@@ -50,7 +53,8 @@
       "zona": "WIB",
       "tempat": "Gereja Kristus Gembala",
       "alamat": "Jl. Ciumbuleuit No. 108, Bandung",
-      "peta": "https://maps.google.com/?q=Ciumbuleuit+Bandung"
+      "peta": "https://maps.google.com/?q=Ciumbuleuit+Bandung",
+      "foto": "../aset/contoh-galeri-5.webp"
     },
     {
       "nama": "Resepsi Taman",
@@ -60,9 +64,51 @@
       "zona": "WIB",
       "tempat": "Kebun Teras Dago",
       "alamat": "Jl. Dago Giri No. 7, Lembang, Bandung Barat",
-      "peta": "https://maps.google.com/?q=Dago+Giri+Lembang"
+      "peta": "https://maps.google.com/?q=Dago+Giri+Lembang",
+      "foto": "../aset/contoh-taman.webp"
     }
   ],
+  "rundown": [
+    {
+      "jam": "10.00",
+      "acara": "Pemberkatan nikah",
+      "ket": "Ibadah pemberkatan bersama keluarga dan sahabat."
+    },
+    {
+      "jam": "16.00",
+      "acara": "Penyambutan tamu",
+      "ket": "Teh sore dan obrolan hangat di taman."
+    },
+    {
+      "jam": "17.00",
+      "acara": "Resepsi",
+      "ket": "Jamuan, dansa pertama, dan banyak tawa."
+    },
+    {
+      "jam": "19.00",
+      "acara": "Penutup",
+      "ket": "Terima kasih telah menjadi bagian dari hari kami."
+    }
+  ],
+  "dresscode": {
+    "judul": "Dress Code",
+    "label": "Warna utama",
+    "teks": "Kami akan sangat senang bila Anda turut mengenakan nuansa warna berikut.",
+    "warna": [
+      {
+        "nama": "Krem",
+        "warna": "#f3e7d3"
+      },
+      {
+        "nama": "Kopi",
+        "warna": "#6b4a2b"
+      },
+      {
+        "nama": "Hitam",
+        "warna": "#111111"
+      }
+    ]
+  },
   "kisah": [
     {
       "tahun": "2019",
@@ -90,7 +136,8 @@
   ],
   "video": "",
   "hadiah": {
-    "teks": "Doa dan kehadiran Anda sangat berarti. Bila ingin mengirim tanda kasih, dapat melalui:",
+    "judul": "Detail",
+    "teks": "Kami tidak ingin merepotkan Anda dengan memilih hadiah. Kehadiran Anda adalah yang terpenting; bila ingin mengirim tanda kasih, dapat melalui:",
     "rekening": [
       {
         "bank": "BCA",
@@ -110,6 +157,7 @@
   },
   "rsvp": {
     "endpoint": "",
+    "batas": "13 Februari",
     "contoh": [
       {
         "nama": "Tante Lidia",

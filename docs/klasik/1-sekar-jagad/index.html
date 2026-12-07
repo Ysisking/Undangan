@@ -174,6 +174,57 @@ html.js.locked:not(.is-opening) .isi { visibility: hidden; }
 .rv [data-reveal="right"]:not(.in) { transform: translateX(36px); }
 .rv [data-reveal="zoom"]:not(.in) { transform: scale(.92); }
 .rv [data-reveal="blur"]:not(.in) { filter: blur(8px); transform: scale(1.03); }
+/* ===== Animasi bervariasi =====
+   Kartu (data-reveal="kartu") mendapat gaya berbeda per kelompok (data-gaya), dipilih engine:
+   angkat · balik · geser (kiri/kanan bergantian) · mekar · buka (lipatan surat) · jatuh.
+   Memakai animasi (bukan transisi) dengan isi hanya pada awal, supaya rotasi/transisi milik template tetap utuh. */
+.rv [data-reveal="kartu"]:not(.in), .rv [data-reveal="judul"]:not(.in), .rv [data-reveal="foto"]:not(.in) { opacity: 0; }
+.rv [data-reveal="kartu"].in { animation: kartu-angkat 1.05s cubic-bezier(.16,1,.3,1) var(--d, 0ms) backwards; }
+.rv [data-reveal="kartu"][data-gaya="balik"].in { animation-name: kartu-balik; animation-duration: 1.15s; }
+.rv [data-reveal="kartu"][data-gaya="balik"][data-arah="kanan"].in { animation-name: kartu-balik-kanan; }
+.rv [data-reveal="kartu"][data-gaya="geser"].in { animation-name: kartu-geser; }
+.rv [data-reveal="kartu"][data-gaya="geser"][data-arah="kanan"].in { animation-name: kartu-geser-kanan; }
+.rv [data-reveal="kartu"][data-gaya="mekar"].in { animation-name: kartu-mekar; animation-duration: 1.2s; }
+.rv [data-reveal="kartu"][data-gaya="buka"].in { animation-name: kartu-buka; animation-duration: 1.25s; transform-origin: 50% 0; }
+.rv [data-reveal="kartu"][data-gaya="jatuh"].in { animation-name: kartu-jatuh; animation-timing-function: cubic-bezier(.34,1.45,.5,1); }
+@keyframes kartu-angkat { 0% { opacity: 0; transform: perspective(900px) translateY(54px) rotateX(18deg) scale(.94); } 55% { opacity: 1; } }
+@keyframes kartu-balik { 0% { opacity: 0; transform: perspective(1000px) rotateY(-78deg) translateX(-20px); } 45% { opacity: 1; } }
+@keyframes kartu-balik-kanan { 0% { opacity: 0; transform: perspective(1000px) rotateY(78deg) translateX(20px); } 45% { opacity: 1; } }
+@keyframes kartu-geser { 0% { opacity: 0; transform: translateX(-64px) rotate(-3deg); } 60% { opacity: 1; } }
+@keyframes kartu-geser-kanan { 0% { opacity: 0; transform: translateX(64px) rotate(3deg); } 60% { opacity: 1; } }
+@keyframes kartu-mekar { 0% { opacity: 0; transform: scale(.78); } 50% { opacity: 1; } }
+@keyframes kartu-buka { 0% { opacity: 0; transform: perspective(900px) rotateX(-82deg); } 40% { opacity: 1; } }
+@keyframes kartu-jatuh { 0% { opacity: 0; transform: translateY(-46px) rotate(-5deg) scale(.96); } 40% { opacity: 1; } }
+
+/* Judul bagian: naik dari balik "tirai" */
+.rv [data-reveal="judul"].in { animation: judul-tirai 1.1s cubic-bezier(.2,.8,.2,1) var(--d, 0ms) backwards; }
+@keyframes judul-tirai { 0% { opacity: 0; clip-path: inset(-30% -12% 100% -12%); transform: translateY(45%); letter-spacing: .12em; } 30% { opacity: 1; } 100% { clip-path: inset(-30% -12% -40% -12%); } }
+
+/* Foto: terbuka dari tengah sambil memperbesar pelan */
+.rv [data-reveal="foto"].in { animation: foto-buka 1.4s cubic-bezier(.2,.75,.2,1) var(--d, 0ms) backwards; }
+@keyframes foto-buka { 0% { opacity: 0; clip-path: inset(12% 12% 12% 12% round 14px); transform: scale(1.08); } 25% { opacity: 1; } 100% { clip-path: inset(-6% -6% -6% -6%); } }
+
+/* Gerak halus terus-menerus (memakai properti translate/rotate/scale tersendiri, jadi tidak menimpa transform template) */
+html.is-open .botani { animation: ayun-botani 7s ease-in-out infinite alternate; }
+html.is-open .botani.b, html.is-open .botani.kanan { animation-duration: 8.5s; animation-delay: -3s; }
+@keyframes ayun-botani { from { rotate: -1.6deg; } to { rotate: 1.8deg; translate: 0 -3px; } }
+html.is-open .ikon-foto { animation: apung 3.6s ease-in-out infinite alternate; }
+@keyframes apung { to { translate: 0 -3px; } }
+html:not(.is-open) [data-open] { animation: denyut 2.4s ease-in-out infinite; }
+@keyframes denyut { 0%, 100% { scale: 1; } 50% { scale: 1.045; } }
+/* Angka hitung mundur berganti dengan efek balik */
+[data-cd].ganti { display: inline-block; animation: angka-balik .5s cubic-bezier(.2,.8,.2,1); }
+@keyframes angka-balik { from { opacity: .2; transform: perspective(300px) rotateX(-80deg) translateY(-30%); } }
+html.mode-edit .botani, html.mode-edit .ikon-foto, html.mode-edit [data-open] { animation: none; }
+
+/* Ikon foto: foto benda asli berlatar transparan (pengganti ikon garis) */
+.ikon-foto { display: inline-block; width: 1.5em; height: 1.5em; object-fit: contain; vertical-align: middle; flex: none; filter: drop-shadow(0 2px 2.5px rgba(0,0,0,.22)); }
+.cakram-putar { transition: filter .3s, opacity .3s; }
+html:not(.musik-on) .cakram-putar { filter: grayscale(.5) drop-shadow(0 2px 2.5px rgba(0,0,0,.22)); opacity: .88; }
+html.musik-on .cakram-putar { animation: cakram-putar 3.2s linear infinite; }
+@keyframes cakram-putar { to { transform: rotate(360deg); } }
+html.musik-on .ikon-ayun { animation: ikon-ayun 1.6s ease-in-out infinite; transform-origin: 50% 85%; }
+@keyframes ikon-ayun { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg) translateY(-1px); } }
 
 /* Toast */
 .u-toast {
@@ -459,11 +510,7 @@ html.is-opening .sampul-isi { opacity: 0; transform: scale(.96); }
   display: grid; place-items: center; opacity: 0; transform: scale(.6); transition: opacity .5s, transform .5s;
 }
 html.is-open .musik { opacity: 1; transform: none; }
-.musik svg { width: 20px; height: 20px; fill: var(--emas-muda); }
-.musik .ikon-jeda { display: none; }
-html.musik-on .musik { animation: putar 6s linear infinite; }
-html.musik-on .musik .ikon-jeda { display: block; }
-html.musik-on .musik .ikon-putar { display: none; }
+.musik .ikon-foto { width: 40px; height: 40px; }
 @keyframes putar { to { transform: rotate(360deg); } }
 </style>
 
@@ -699,8 +746,7 @@ html.musik-on .musik .ikon-putar { display: none; }
 </div>
 
 <button class="musik" type="button" data-musik aria-pressed="false" aria-label="Putar musik">
-  <svg class="ikon-putar" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-  <svg class="ikon-jeda" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+  <img class="ikon-foto cakram-putar" src="../aset/ikon/cakram.webp" alt="">
 </button>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
@@ -1029,7 +1075,12 @@ html.musik-on .musik .ikon-putar { display: none; }
     $$('[data-countdown]').forEach((el) => {
       const target = tanggal(nilai(el.dataset.countdown || 'tanggalUtama', D));
       if (!target) return;
-      const isi = (k, v) => $$(`[data-cd="${k}"]`, el).forEach((x) => (x.textContent = v));
+      const isi = (k, v) => $$(`[data-cd="${k}"]`, el).forEach((x) => {
+        if (x.textContent === v) return;
+        const sudahAda = x.dataset.cdAda;
+        x.textContent = v; x.dataset.cdAda = '1';
+        if (sudahAda && !reduceMotion) { x.classList.remove('ganti'); void x.offsetWidth; x.classList.add('ganti'); }
+      });
       const tick = () => {
         let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
         if (s === 0) el.classList.add('selesai');
@@ -1053,7 +1104,85 @@ html.musik-on .musik .ikon-putar { display: none; }
   }
   function mulaiReveal() {
     if (!io) return;
+    if (!kartuSiap) { kartuSiap = true; tandaiKartu($('.isi') || document.body); pantauIsiBaru(); }
     $$('[data-reveal]:not(.in)').forEach((el) => io.observe(el));
+  }
+
+  /* Setiap "kartu" (kotak berlatar/berbingkai/berbayang: kartu acara, rekening, ucapan, kutipan, dll.)
+     diberi animasi muncul, tanpa perlu ditandai satu per satu di template. */
+  let kartuSiap = false, gayaKe = 0;
+  const BUKAN_KARTU = /^(BUTTON|A|INPUT|TEXTAREA|SELECT|LABEL|IMG|SVG|VIDEO|IFRAME|CANVAS|SECTION|MAIN|HEADER|FOOTER|NAV|FIGURE|TEMPLATE|SPAN|B|I|EM|STRONG|SMALL|TIME|H1|H2|H3|H4|H5|P|UL|LI)$/;
+  const alfa = (c) => { const m = /rgba?\(([^)]+)\)/.exec(c || ''); if (!m) return 0; const p = m[1].split(/[\s,/]+/).filter(Boolean); return p.length > 3 ? parseFloat(p[3]) : 1; };
+  function berkotak(el, cs) {
+    if (alfa(cs.backgroundColor) > 0.06) return true;
+    if (cs.backgroundImage !== 'none' && !el.matches('.foto, [data-src]')) return true;
+    if (cs.boxShadow !== 'none') return true;
+    if (cs.borderImageSource && cs.borderImageSource !== 'none') return true;
+    const bf = cs.backdropFilter || cs.webkitBackdropFilter;
+    if (bf && bf !== 'none') return true;
+    return ['Top', 'Right', 'Bottom', 'Left'].filter((k) => parseFloat(cs['border' + k + 'Width']) >= 1 && alfa(cs['border' + k + 'Color']) > 0.15).length >= 3;
+  }
+  function calonKartu(el) {
+    if (BUKAN_KARTU.test(el.tagName.toUpperCase()) || el.hidden || el.closest('[aria-hidden="true"], .kertas-foto')) return false;
+    const form = el.closest('[data-rsvp]');
+    if (form && form !== el) return false;
+    if (el.matches('.foto, [data-src], [data-zoom], .lencana')) return false;
+    const r = el.getBoundingClientRect();
+    const lebarLayar = document.documentElement.clientWidth || innerWidth;
+    if (r.width < 130 || r.height < 54 || r.width >= lebarLayar * 0.97) return false;
+    const cs = getComputedStyle(el);
+    if (cs.position === 'absolute' || cs.position === 'fixed' || cs.position === 'sticky' || cs.display === 'contents' || cs.pointerEvents === 'none') return false;
+    return berkotak(el, cs);
+  }
+  function tandaiKartu(akar) {
+    if (!akar || html.classList.contains('mode-edit')) return;
+    const calon = $$('*', akar).filter(calonKartu);
+    const set = new Set(calon);
+    // Wadah yang memuat 2+ kartu lain dianggap latar, bukan kartu: animasikan isinya saja.
+    const wadah = new Set(calon.filter((el) => calon.filter((c) => c !== el && el.contains(c)).length >= 2));
+    const terpilih = calon.filter((el) => {
+      if (wadah.has(el)) return false;
+      for (let p = el.parentElement; p && p !== akar; p = p.parentElement) if (set.has(p) && !wadah.has(p)) return false;
+      return true;
+    });
+    // Gaya muncul bervariasi: tiap kelompok kartu (satu induk) memakai gaya berbeda
+    const GAYA = ['angkat', 'geser', 'mekar', 'balik', 'buka', 'jatuh'];
+    const geser = (location.pathname.split('/').filter(Boolean).pop() || '').split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+    const induk = [];
+    terpilih.forEach((el) => { if (!induk.includes(el.parentElement)) induk.push(el.parentElement); });
+    terpilih.forEach((el) => {
+      const r = el.getAttribute('data-reveal');
+      if (r === null || r === '' || r === 'up' || r === 'down' || r === 'zoom') el.setAttribute('data-reveal', 'kartu');
+      if (el.getAttribute('data-reveal') === 'kartu' && !el.dataset.gaya) {
+        const g = GAYA[(induk.indexOf(el.parentElement) + gayaKe + geser) % GAYA.length];
+        el.dataset.gaya = g;
+        const k = Array.from(el.parentElement.children).filter((c) => terpilih.includes(c)).indexOf(el);
+        if (g === 'geser' || g === 'balik') el.dataset.arah = k % 2 ? 'kanan' : 'kiri';
+      }
+      if (!el.style.getPropertyValue('--d') && el.parentElement) {
+        const sdr = Array.from(el.parentElement.children).filter((c) => terpilih.includes(c));
+        const k = sdr.indexOf(el);
+        if (sdr.length > 1 && k > 0) el.style.setProperty('--d', Math.min(k % 4, 3) * 110 + 'ms');
+      }
+    });
+    gayaKe += induk.length;
+    // Judul bagian & foto juga punya gaya muncul sendiri
+    $$('h2[data-reveal]', akar).forEach((el) => { const r = el.getAttribute('data-reveal'); if (r === '' || r === 'up') el.setAttribute('data-reveal', 'judul'); });
+    $$('[data-reveal]', akar).forEach((el) => {
+      const r = el.getAttribute('data-reveal');
+      if ((r === '' || r === 'up' || r === 'zoom') && el.matches('figure, .foto, [data-zoom], .bingkai, .potret') && !el.closest('[aria-hidden="true"]')) el.setAttribute('data-reveal', 'foto');
+    });
+  }
+  function pantauIsiBaru() {
+    const akar = $('.isi') || document.body;
+    if (!('MutationObserver' in window)) return;
+    new MutationObserver((ms) => {
+      const baru = [];
+      ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1 && n.tagName !== 'TEMPLATE') baru.push(n); }));
+      if (!baru.length) return;
+      baru.forEach((n) => { if (n.parentElement) tandaiKartu(n.parentElement); });
+      $$('[data-reveal]:not(.in)', akar).forEach((el) => io.observe(el));
+    }).observe(akar, { childList: true, subtree: true });
   }
 
   /* ---------- galeri / lightbox ---------- */

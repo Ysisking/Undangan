@@ -245,7 +245,7 @@
 
     /* ---- musik ---- */
     if (U.urlMusik(D)) root.appendChild(h('button', { class: 'u-musik', type: 'button', 'data-musik': '', 'aria-label': 'Putar musik', 'aria-pressed': 'false' },
-      (() => { const s = svgMawar(); s.querySelectorAll('path')[1].remove(); s.querySelectorAll('path')[3] && s.querySelectorAll('path')[3].remove(); return s; })()));
+      h('img', { src: ASET + 'ikon/cakram.webp', alt: '' })));
 
     /* ---------------- penggambar setiap bagian ---------------- */
     function BAGIAN_orang(k, bentuk) {

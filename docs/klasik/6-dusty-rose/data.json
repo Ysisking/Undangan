@@ -9,18 +9,20 @@
     "artis": "Frédéric Chopin · piano Peter Johnston"
   },
   "sampul": {
-    "pembuka": "Bersama keluarga, kami mengundang Anda",
-    "label": "Pernikahan",
+    "pembuka": "The Wedding of",
+    "label": "Wedding Day",
     "foto": "../aset/contoh-rumput.webp"
   },
   "suasana": {
-    "hitung": "../aset/contoh-galeri-1.webp",
+    "hitung": "../aset/contoh-taman.webp",
+    "busana": "../aset/contoh-galeri-3.webp",
     "penutup": "../aset/contoh-galeri-6.webp"
   },
   "pembuka": {
+    "sapaan": "Tamu Terkasih",
     "kutipan": "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.",
     "sumber": "QS. Ar-Rum : 21",
-    "teks": "Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:"
+    "teks": "Dengan memohon rahmat dan ridha Allah SWT, kami mengundang Anda merayakan hari pernikahan kami. Kami akan sangat bahagia melihat Anda di antara tamu kami."
   },
   "mempelai": {
     "urutan": "pria-dulu",
@@ -65,6 +67,54 @@
       "peta": "https://maps.google.com/?q=Jl.+Pakuan+Bogor"
     }
   ],
+  "rundown": [
+    {
+      "jam": "07.30",
+      "acara": "Kedatangan tamu"
+    },
+    {
+      "jam": "08.00",
+      "acara": "Akad nikah"
+    },
+    {
+      "jam": "10.00",
+      "acara": "Sesi foto bersama"
+    },
+    {
+      "jam": "11.00",
+      "acara": "Resepsi & jamuan"
+    },
+    {
+      "jam": "14.00",
+      "acara": "Penutup"
+    }
+  ],
+  "dresscode": {
+    "judul": "Palet Busana",
+    "teks": "Kami akan senang bila Anda turut mengenakan nuansa warna berikut di hari bahagia kami.",
+    "warna": [
+      {
+        "nama": "Gading",
+        "warna": "#efe6d6"
+      },
+      {
+        "nama": "Mawar",
+        "warna": "#c9a09c"
+      },
+      {
+        "nama": "Sage",
+        "warna": "#9aa391"
+      },
+      {
+        "nama": "Pasir",
+        "warna": "#c8b293"
+      },
+      {
+        "nama": "Malam",
+        "warna": "#2a3027"
+      }
+    ]
+  },
   "kisah": [
     {
       "tahun": "2019",
@@ -128,8 +178,9 @@
     ]
   },
   "penutup": {
+    "judul": "Sampai jumpa",
     "teks": "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.",
-    "salam": "Kami yang berbahagia",
+    "salam": "Dengan cinta,",
     "keluarga": "Kel. Bpk. Hadi Wibowo & Kel. Bpk. Bambang Kusumo"
   },
   "kredit": "Undangan digital oleh Studio Anda"

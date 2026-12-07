@@ -108,13 +108,13 @@ body { background: var(--marun-2); color: var(--tinta); font: 400 14.5px/1.7 var
 .pita-judul { position: relative; display: block; margin: 0 auto; padding: 10px 30px; width: fit-content; max-width: 100%; background: var(--marun); color: var(--krem); font: 700 15px/1.2 var(--f-judul); letter-spacing: .02em; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%); text-wrap: balance; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--marun); color: var(--krem); font: 600 12px/1 var(--f-isi); letter-spacing: .04em; text-decoration: none; cursor: pointer; transition: background .25s; }
 .btn:hover { background: var(--marun-2); }
-.btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.btn img { width: 22px; height: 22px; margin: -4px 0; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
 .btn.garis { background: transparent; color: var(--marun); box-shadow: 0 0 0 1px var(--marun) inset; }
 .btn.garis:hover { background: var(--marun); color: var(--krem); }
 .bunga { position: absolute; pointer-events: none; overflow: visible; }
 html:not(.mode-edit) .bunga.goyang { animation: goyang 9s ease-in-out infinite; transform-origin: var(--poros, 0 0); }
 @keyframes goyang { 50% { transform: rotate(var(--sudut, 2deg)) scale(1.01); } }
-.ikon svg { display: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; width: 20px; height: 20px; }
+.ikon img { display: none; width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0,0,0,.3)); }
 .ikon[data-ikon="cincin"] .i-cincin, .ikon[data-ikon="makan"] .i-makan, .ikon[data-ikon="bintang"] .i-bintang, .ikon[data-ikon="pasangan"] .i-pasangan,
 .ikon[data-ikon="kamera"] .i-kamera, .ikon[data-ikon="musik"] .i-musik, .ikon[data-ikon="hati"] .i-hati, .ikon[data-ikon="masjid"] .i-masjid { display: block; }
 .ikon:not([data-ikon]) .i-bintang { display: block; }
@@ -138,7 +138,7 @@ html.is-opening .rumah { transform: translate(-50%, 70%); }
 .kartu-tamu { position: relative; z-index: 3; margin-top: 16px; padding: 12px 24px 14px; border-radius: 18px; background: rgba(247,239,230,.86); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 0 0 1px rgba(184,138,74,.45) inset, 0 12px 30px rgba(90,20,24,.12); }
 .kartu-tamu small { display: block; font: 600 9.5px/1.4 var(--f-isi); letter-spacing: .22em; text-transform: uppercase; color: var(--tinta-2); }
 .kartu-tamu b { display: block; margin: 4px 0 10px; font: italic 600 22px/1.25 var(--f-kedua); color: var(--tinta); overflow-wrap: anywhere; }
-.kartu-tamu .btn svg { width: 15px; height: 15px; }
+.kartu-tamu .btn img { width: 24px; height: 24px; }
 .monogram { display: none; }
 
 /* ---------- KERANGKA ---------- */
@@ -169,7 +169,7 @@ html.is-opening .rumah { transform: translate(-50%, 70%); }
 .orang h3 { margin: 6px 0 0; font: 700 22px/1.25 var(--f-judul); color: var(--krem); text-wrap: balance; }
 .orang p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.55; color: rgba(247,239,230,.82); }
 .ig { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 6px 14px; border-radius: 999px; background: rgba(247,239,230,.14); box-shadow: 0 0 0 1px rgba(232,200,140,.45) inset; color: var(--krem); font: 600 11.5px/1 var(--f-isi); text-decoration: none; }
-.ig svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.ig img { width: 18px; height: 18px; object-fit: contain; }
 .dan { margin: 0; font: italic 600 40px/1 var(--f-kedua); color: var(--emas); }
 
 /* Hitung mundur */
@@ -279,52 +279,12 @@ html.musik-on .pemutar .piringan { animation: putar 4s linear infinite; }
 .navigasi { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 6px; border-radius: 16px; background: var(--marun); box-shadow: 0 0 0 1px var(--emas) inset, 0 10px 24px rgba(0,0,0,.28); }
 .navigasi button { display: grid; justify-items: center; gap: 4px; min-height: 48px; padding: 6px 2px; border: 0; border-radius: 10px; background: none; color: var(--krem); cursor: pointer; font: 600 8.5px/1 var(--f-isi); letter-spacing: .06em; }
 .navigasi button:hover { background: rgba(247,239,230,.1); }
-.navigasi svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.navigasi .tombol-musik i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--krem); color: var(--marun); }
-.navigasi .tombol-musik i svg { width: 11px; height: 11px; fill: currentColor; stroke: none; }
-.navigasi .ik-jeda { display: none; }
-html.musik-on .navigasi .ik-jeda { display: block; }
-html.musik-on .navigasi .ik-putar { display: none; }
+.navigasi img { width: 24px; height: 24px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
 @keyframes putar { to { transform: rotate(360deg); } }
 </style>
 
 <!--@BODY-->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <radialGradient id="g-kelopak" cx="50%" cy="55%" r="65%"><stop offset="0" stop-color="#c25a5c"/><stop offset=".6" stop-color="#8e2a30"/><stop offset="1" stop-color="#5a1418"/></radialGradient>
-    <radialGradient id="g-kelopak-muda" cx="50%" cy="55%" r="65%"><stop offset="0" stop-color="#e7b9b0"/><stop offset=".7" stop-color="#c77a78"/><stop offset="1" stop-color="#9e4a4c"/></radialGradient>
-    <linearGradient id="g-daun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b9667"/><stop offset="1" stop-color="#525d38"/></linearGradient>
-    <symbol id="i-cincin" viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 5.5l2-2 2 2-2 2z"/></symbol>
-    <symbol id="i-makan" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1.5-3 4-3 7v3h3"/></symbol>
-    <symbol id="i-bintang" viewBox="0 0 24 24"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6z"/></symbol>
-    <symbol id="i-pasangan" viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 20a5.5 5.5 0 0 1 11 0M13.5 20a4.5 4.5 0 0 1 8 0"/></symbol>
-    <symbol id="i-kamera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></symbol>
-    <symbol id="i-musik" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
-    <symbol id="i-hati" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
-    <symbol id="i-masjid" viewBox="0 0 24 24"><path d="M5 20V12a7 7 0 0 1 14 0v8zM12 5V2.5M3 20h18M10 20v-4a2 2 0 0 1 4 0v4"/></symbol>
-    <symbol id="i-peta" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
-    <symbol id="i-rumah" viewBox="0 0 24 24"><path d="M3 11c3-1 4-5 4-7 2 3 3 4 5 4s3-1 5-4c0 2 1 6 4 7M5 10v10h14V10M10 20v-5h4v5"/></symbol>
-    <symbol id="i-kalender" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></symbol>
-    <symbol id="i-galeri" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 16l5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="8.5" r="1.4"/></symbol>
-    <symbol id="i-pesan" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
-    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6"/></symbol>
-    <!-- Rumah gadang: atap gonjong melengkung, dinding berukir, jendela berjajar -->
-    <symbol id="rumah-gadang" viewBox="0 0 400 200">
-      <path d="M8 26 Q84 104 172 54 L142 106 L38 106 Z" fill="#5a1418"/><path d="M228 54 Q316 104 392 26 L362 106 L258 106 Z" fill="#5a1418"/><path d="M112 6 Q200 100 288 6 L254 106 L146 106 Z" fill="#7a1f24"/><path d="M150 46 Q200 94 250 46 L232 106 L168 106 Z" fill="#8e2a30"/>
-      <g stroke="#b88a4a" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M8 26 l-6 -15 M392 26 l6 -15 M112 6 l-5 -9 M288 6 l5 -9 M172 54 l2 -8 M228 54 l-2 -8 M150 46 l-3 -9 M250 46 l3 -9"/></g>
-      <rect x="64" y="104" width="272" height="16" fill="#b88a4a"/>
-      <g fill="#5a1418"><path d="M70 106 h12 l-6 12z M94 106 h12 l-6 12z M118 106 h12 l-6 12z M142 106 h12 l-6 12z M166 106 h12 l-6 12z M190 106 h12 l-6 12z M214 106 h12 l-6 12z M238 106 h12 l-6 12z M262 106 h12 l-6 12z M286 106 h12 l-6 12z M310 106 h12 l-6 12z"/></g>
-      <rect x="64" y="120" width="272" height="46" fill="#7a1f24"/>
-      <g fill="#f7efe6" fill-opacity=".9"><rect x="82" y="128" width="20" height="26" rx="10"/><rect x="118" y="128" width="20" height="26" rx="10"/><rect x="154" y="128" width="20" height="26" rx="10"/><rect x="226" y="128" width="20" height="26" rx="10"/><rect x="262" y="128" width="20" height="26" rx="10"/><rect x="298" y="128" width="20" height="26" rx="10"/></g>
-      <rect x="186" y="126" width="28" height="40" fill="#5a1418"/><path d="M186 126 h28 v6 h-28z" fill="#b88a4a"/>
-      <rect x="60" y="166" width="280" height="8" fill="#b88a4a"/>
-      <g fill="#5a1418"><rect x="74" y="174" width="6" height="18"/><rect x="124" y="174" width="6" height="18"/><rect x="174" y="174" width="6" height="18"/><rect x="220" y="174" width="6" height="18"/><rect x="270" y="174" width="6" height="18"/><rect x="320" y="174" width="6" height="18"/></g>
-      <path d="M186 174 h28 l10 20 h-48z" fill="#8e2a30"/>
-      <rect x="0" y="192" width="400" height="8" fill="#5a1418"/>
-    </symbol>
-  </defs>
-</svg>
-<template id="ikon-set"><svg class="i-cincin"><use href="#i-cincin"/></svg><svg class="i-makan"><use href="#i-makan"/></svg><svg class="i-bintang"><use href="#i-bintang"/></svg><svg class="i-pasangan"><use href="#i-pasangan"/></svg><svg class="i-kamera"><use href="#i-kamera"/></svg><svg class="i-musik"><use href="#i-musik"/></svg><svg class="i-hati"><use href="#i-hati"/></svg><svg class="i-masjid"><use href="#i-masjid"/></svg></template>
+<template id="ikon-set"><img class="i-cincin" src="../aset/ikon/cincin.webp" alt=""><img class="i-makan" src="../aset/ikon/makan.webp" alt=""><img class="i-bintang" src="../aset/ikon/bintang.webp" alt=""><img class="i-pasangan" src="../aset/ikon/cincin.webp" alt=""><img class="i-kamera" src="../aset/ikon/kamera.webp" alt=""><img class="i-musik" src="../aset/ikon/cakram.webp" alt=""><img class="i-hati" src="../aset/ikon/hati.webp" alt=""><img class="i-masjid" src="../aset/ikon/masjid.webp" alt=""></template>
 
 <!-- ===== SAMPUL ===== -->
 <section class="sampul" aria-label="Sampul undangan">
@@ -337,7 +297,7 @@ html.musik-on .navigasi .ik-putar { display: none; }
     <div class="kartu-tamu">
       <small>Kepada Yth.</small>
       <b data-k="$.tamu"></b>
-      <button class="btn" type="button" data-open><svg aria-hidden="true"><use href="#i-pesan"/></svg>Buka Undangan</button>
+      <button class="btn" type="button" data-open><img src="../aset/ikon/segel.webp" alt="" aria-hidden="true">Buka Undangan</button>
     </div>
   </div>
   <div class="rumah" aria-hidden="true"><img src="../aset/rumah-gadang.webp" alt="" width="1120" height="621"></div>
@@ -361,7 +321,7 @@ html.musik-on .navigasi .ik-putar { display: none; }
         <div class="pita-nama" data-k="$.a.keterangan"></div>
         <h3 data-k="$.a.nama"></h3>
         <p><span data-k="$.a.ayah"></span><br>&amp; <span data-k="$.a.ibu"></span></p>
-        <a class="ig" data-href="$.a.instagram|igurl"><svg aria-hidden="true"><use href="#i-ig"/></svg><span data-k="$.a.instagram|ig"></span></a>
+        <a class="ig" data-href="$.a.instagram|igurl"><img src="../aset/ikon/kamera.webp" alt="" aria-hidden="true"><span data-k="$.a.instagram|ig"></span></a>
       </article>
       <div class="dan" data-reveal="zoom" aria-hidden="true">&amp;</div>
       <article class="orang" data-reveal="up">
@@ -369,7 +329,7 @@ html.musik-on .navigasi .ik-putar { display: none; }
         <div class="pita-nama" data-k="$.b.keterangan"></div>
         <h3 data-k="$.b.nama"></h3>
         <p><span data-k="$.b.ayah"></span><br>&amp; <span data-k="$.b.ibu"></span></p>
-        <a class="ig" data-href="$.b.instagram|igurl"><svg aria-hidden="true"><use href="#i-ig"/></svg><span data-k="$.b.instagram|ig"></span></a>
+        <a class="ig" data-href="$.b.instagram|igurl"><img src="../aset/ikon/kamera.webp" alt="" aria-hidden="true"><span data-k="$.b.instagram|ig"></span></a>
       </article>
     </div>
   </section>
@@ -401,7 +361,7 @@ html.musik-on .navigasi .ik-putar { display: none; }
           <p class="bertempat">Bertempat di</p>
           <p class="tempat" data-k=".tempat"></p>
           <p class="alamat" data-k=".alamat"></p>
-          <div class="aksi"><a class="btn" data-href=".peta"><svg aria-hidden="true"><use href="#i-peta"/></svg>Buka lokasi</a><a class="btn garis" data-gcal><svg aria-hidden="true"><use href="#i-kalender"/></svg>Simpan tanggal</a></div>
+          <div class="aksi"><a class="btn" data-href=".peta"><img src="../aset/ikon/peta.webp" alt="" aria-hidden="true">Buka lokasi</a><a class="btn garis" data-gcal><img src="../aset/ikon/kalender.webp" alt="" aria-hidden="true">Simpan tanggal</a></div>
         </article>
       </template>
     </div>
@@ -495,12 +455,12 @@ html.musik-on .navigasi .ik-putar { display: none; }
     <div><b data-k="musik.judul"></b><span data-k="musik.artis"></span></div>
   </div>
   <nav class="navigasi" aria-label="Navigasi undangan">
-    <button type="button" class="tombol-musik" data-musik aria-pressed="false" aria-label="Putar musik"><i><svg class="ik-putar" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="ik-jeda" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></i>Musik</button>
-    <button type="button" data-goto="beranda"><svg aria-hidden="true"><use href="#i-rumah"/></svg>Beranda</button>
-    <button type="button" data-goto="mempelai"><svg aria-hidden="true"><use href="#i-pasangan"/></svg>Mempelai</button>
-    <button type="button" data-goto="acara"><svg aria-hidden="true"><use href="#i-kalender"/></svg>Acara</button>
-    <button type="button" data-goto="galeri"><svg aria-hidden="true"><use href="#i-galeri"/></svg>Galeri</button>
-    <button type="button" data-goto="rsvp"><svg aria-hidden="true"><use href="#i-pesan"/></svg>Ucapan</button>
+    <button type="button" class="tombol-musik" data-musik aria-pressed="false" aria-label="Putar musik"><img class="cakram-putar" src="../aset/ikon/cakram.webp" alt="" aria-hidden="true">Musik</button>
+    <button type="button" data-goto="beranda"><img src="../aset/rumah-gadang.webp" alt="" aria-hidden="true">Beranda</button>
+    <button type="button" data-goto="mempelai"><img src="../aset/ikon/cincin.webp" alt="" aria-hidden="true">Mempelai</button>
+    <button type="button" data-goto="acara"><img src="../aset/ikon/kalender.webp" alt="" aria-hidden="true">Acara</button>
+    <button type="button" data-goto="galeri"><img src="../aset/ikon/kamera.webp" alt="" aria-hidden="true">Galeri</button>
+    <button type="button" data-goto="rsvp"><img src="../aset/ikon/segel.webp" alt="" aria-hidden="true">Ucapan</button>
   </nav>
 </div>
 

@@ -323,11 +323,7 @@ html.is-opening .sampul-isi { opacity: 0; transform: scale(.96); }
   display: grid; place-items: center; opacity: 0; transform: scale(.6); transition: opacity .5s, transform .5s;
 }
 html.is-open .musik { opacity: 1; transform: none; }
-.musik svg { width: 20px; height: 20px; fill: var(--emas-muda); }
-.musik .ikon-jeda { display: none; }
-html.musik-on .musik { animation: putar 6s linear infinite; }
-html.musik-on .musik .ikon-jeda { display: block; }
-html.musik-on .musik .ikon-putar { display: none; }
+.musik .ikon-foto { width: 40px; height: 40px; }
 @keyframes putar { to { transform: rotate(360deg); } }
 </style>
 
@@ -560,8 +556,7 @@ html.musik-on .musik .ikon-putar { display: none; }
 </div>
 
 <button class="musik" type="button" data-musik aria-pressed="false" aria-label="Putar musik">
-  <svg class="ikon-putar" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-  <svg class="ikon-jeda" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+  <img class="ikon-foto cakram-putar" src="../aset/ikon/cakram.webp" alt="">
 </button>
 
 <!--@ENGINE-->

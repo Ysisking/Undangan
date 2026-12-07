@@ -148,7 +148,10 @@ html.mode-edit .blok-bebas .blok-video:empty{aspect-ratio:16/9;background:rgba(0
       ada.forEach((k) => { if (!urut.includes(k)) urut.push(k); });
       const akhir = isi[isi.length - 1].nextSibling;
       const peta = Object.fromEntries(isi.map((e) => [e.dataset.kunci, e]));
-      urut.forEach((k) => main.insertBefore(peta[k], akhir));
+      // Hiasan pemisah di antara bagian (pita, songket, dsb.) ikut bagian sesudahnya
+      const bawaan = (el) => { const r = []; let p = el.previousElementSibling; while (p && p.tagName !== 'SECTION') { r.unshift(p); p = p.previousElementSibling; } return r; };
+      const ikut = Object.fromEntries(isi.map((e) => [e.dataset.kunci, bawaan(e)]));
+      if (urut.join() !== ada.join()) urut.forEach((k) => { ikut[k].forEach((x) => main.insertBefore(x, akhir)); main.insertBefore(peta[k], akhir); });
     }
     // sembunyi & latar
     semua.forEach((el) => {

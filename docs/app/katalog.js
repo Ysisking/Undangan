@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   // Naikkan setiap kali gambar pratinjau dibuat ulang, supaya peramban tidak memakai gambar lama.
-  const VERSI = '20261204a';
+  const VERSI = '20261207a';
   const klasik = (key, nama, kat, slogan, ket, fitur) => ({ key, nama, kat, slogan, ket, fitur, jenis: 'desain', demo: `klasik/${key}/`, gambar: `klasik/pratinjau/${key}.jpg?v=${VERSI}`, gulir: `klasik/pratinjau/gulir/${key}.webp?v=${VERSI}` });
   const studio = (preset, nama, kat, slogan, ket) => ({ key: 'studio-' + preset, nama, kat: kat.concat('bebas'), slogan, ket, fitur: ['Bagian bisa ditambah, dihapus, dan diurutkan', 'Bentuk bingkai foto dan ornamen bisa dipilih', 'Warna dan huruf bebas diganti', 'RSVP, ucapan, amplop digital'], jenis: 'bebas', demo: `?u=contoh&t=${preset}`, gambar: `klasik/pratinjau/studio-${preset}.jpg?v=${VERSI}`, gulir: `klasik/pratinjau/gulir/studio-${preset}.webp?v=${VERSI}` });
 
@@ -44,18 +44,18 @@
       klasik('4-mihrab', 'Mihrab', ['islami', 'elegan'], 'Lengkung mihrab hijau dan emas',
         'Tamu masuk lewat lengkung mihrab; pola bintang, kaligrafi basmalah, dan tanggal Hijriah.',
         ['Lengkung mihrab sebagai pintu masuk', 'Tanggal Masehi dan Hijriah', 'Ayat dalam huruf Arab', 'Pola bintang delapan', 'RSVP dan amplop digital']),
-      klasik('5-rasi', 'Rasi', ['kreatif', 'elegan'], 'Di bawah langit yang sama',
-        'Langit malam dengan fase bulan di hari pernikahan, bintang jatuh, dan efek warp saat dibuka.',
-        ['Fase bulan sesuai tanggal acara', 'Bintang jatuh saat layar diketuk', 'Efek warp saat dibuka', 'Foto mempelai dalam orbit bintang', 'RSVP dan amplop digital']),
-      klasik('3-surat-kebun', 'Surat Kebun', ['elegan'], 'Surat botanikal bersegel lilin',
-        'Amplop bersegel lilin dengan cap pos, ranting yang tergambar sendiri, dan daun yang berjatuhan.',
-        ['Amplop dan segel lilin', 'Cap pos bertanggal acara', 'Ranting tergambar saat digulir', 'Daun berjatuhan', 'RSVP dan amplop digital']),
+      klasik('5-rasi', 'Rasi', ['kreatif', 'elegan'], 'Zamrud malam & mawar',
+        'Hijau zamrud berselang kertas greige bertepi sobek, rangkaian mawar zamrud dan putih asli, judul serif besar, dan foto bulan sesuai fase hari pernikahan.',
+        ['Rangkaian mawar foto asli', 'Kertas bertepi sobek', 'Fase bulan sesuai tanggal acara', 'Susunan acara dengan jam besar', 'Palet dress code', 'RSVP dan amplop digital']),
+      klasik('3-surat-kebun', 'Surat Kebun', ['elegan'], 'Editorial hitam-putih',
+        'Gaya majalah monokrom: foto hitam-putih penuh, nama huruf tinggi yang tipis, teks tegak di samping foto, dan segel lilin merah asli untuk membuka undangan.',
+        ['Semua foto otomatis hitam-putih', 'Segel lilin asli', 'Hitung mundur angka besar', 'Lokasi dengan foto bulat', 'Dress code dan susunan acara', 'RSVP dan amplop digital']),
       klasik('2-rol-film', 'Rol Film', ['kreatif'], 'Analog, tiket bioskop kuning',
         'Hitung mundur proyektor, tiket bioskop, bingkai film, dan polaroid yang bisa digeser.',
         ['Tiket bioskop bernama tamu', 'Hitung mundur proyektor', 'Bingkai film dan lembar kontak', 'Polaroid yang bisa digeser', 'RSVP dan amplop digital']),
-      klasik('6-dusty-rose', 'Dusty Rose', ['elegan'], 'Mawar pudar yang lembut',
-        'Sampul terangkat perlahan, mawar satu garis yang tergambar sendiri, dan bingkai foto oval.',
-        ['Sampul terangkat', 'Mawar satu garis', 'Bingkai oval dan lengkung', 'Hitung mundur', 'RSVP dan amplop digital']),
+      klasik('6-dusty-rose', 'Dusty Rose', ['elegan'], 'Taman malam, mawar putih',
+        'Taman malam dengan rangkaian mawar putih asli, kartu gading berbingkai ukir, kertas sobek, dan kalender bulan pernikahan.',
+        ['Rangkaian mawar foto asli', 'Kartu gading berbingkai ukir', 'Kalender dengan tanda hati', 'Susunan acara dan dress code', 'RSVP dan amplop digital']),
       studio('dusty-rose', 'Mawar Lapang', ['elegan'], 'Dusty rose, susun sendiri', 'Mawar pudar, foto oval dan lengkung. Semua bagian bisa disusun ulang.'),
       studio('ivory', 'Ivory Minimal', ['elegan'], 'Gading yang rapi dan lapang', 'Gading dan abu hangat, bingkai kotak, tata letak lapang.'),
       studio('sage', 'Sage Eucalyptus', ['elegan'], 'Hijau sage, kesan taman', 'Hijau sage lembut dengan foto bulat.'),

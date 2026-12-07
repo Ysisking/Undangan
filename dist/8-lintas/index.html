@@ -104,6 +104,57 @@ html.js.locked:not(.is-opening) .isi { visibility: hidden; }
 .rv [data-reveal="right"]:not(.in) { transform: translateX(36px); }
 .rv [data-reveal="zoom"]:not(.in) { transform: scale(.92); }
 .rv [data-reveal="blur"]:not(.in) { filter: blur(8px); transform: scale(1.03); }
+/* ===== Animasi bervariasi =====
+   Kartu (data-reveal="kartu") mendapat gaya berbeda per kelompok (data-gaya), dipilih engine:
+   angkat · balik · geser (kiri/kanan bergantian) · mekar · buka (lipatan surat) · jatuh.
+   Memakai animasi (bukan transisi) dengan isi hanya pada awal, supaya rotasi/transisi milik template tetap utuh. */
+.rv [data-reveal="kartu"]:not(.in), .rv [data-reveal="judul"]:not(.in), .rv [data-reveal="foto"]:not(.in) { opacity: 0; }
+.rv [data-reveal="kartu"].in { animation: kartu-angkat 1.05s cubic-bezier(.16,1,.3,1) var(--d, 0ms) backwards; }
+.rv [data-reveal="kartu"][data-gaya="balik"].in { animation-name: kartu-balik; animation-duration: 1.15s; }
+.rv [data-reveal="kartu"][data-gaya="balik"][data-arah="kanan"].in { animation-name: kartu-balik-kanan; }
+.rv [data-reveal="kartu"][data-gaya="geser"].in { animation-name: kartu-geser; }
+.rv [data-reveal="kartu"][data-gaya="geser"][data-arah="kanan"].in { animation-name: kartu-geser-kanan; }
+.rv [data-reveal="kartu"][data-gaya="mekar"].in { animation-name: kartu-mekar; animation-duration: 1.2s; }
+.rv [data-reveal="kartu"][data-gaya="buka"].in { animation-name: kartu-buka; animation-duration: 1.25s; transform-origin: 50% 0; }
+.rv [data-reveal="kartu"][data-gaya="jatuh"].in { animation-name: kartu-jatuh; animation-timing-function: cubic-bezier(.34,1.45,.5,1); }
+@keyframes kartu-angkat { 0% { opacity: 0; transform: perspective(900px) translateY(54px) rotateX(18deg) scale(.94); } 55% { opacity: 1; } }
+@keyframes kartu-balik { 0% { opacity: 0; transform: perspective(1000px) rotateY(-78deg) translateX(-20px); } 45% { opacity: 1; } }
+@keyframes kartu-balik-kanan { 0% { opacity: 0; transform: perspective(1000px) rotateY(78deg) translateX(20px); } 45% { opacity: 1; } }
+@keyframes kartu-geser { 0% { opacity: 0; transform: translateX(-64px) rotate(-3deg); } 60% { opacity: 1; } }
+@keyframes kartu-geser-kanan { 0% { opacity: 0; transform: translateX(64px) rotate(3deg); } 60% { opacity: 1; } }
+@keyframes kartu-mekar { 0% { opacity: 0; transform: scale(.78); } 50% { opacity: 1; } }
+@keyframes kartu-buka { 0% { opacity: 0; transform: perspective(900px) rotateX(-82deg); } 40% { opacity: 1; } }
+@keyframes kartu-jatuh { 0% { opacity: 0; transform: translateY(-46px) rotate(-5deg) scale(.96); } 40% { opacity: 1; } }
+
+/* Judul bagian: naik dari balik "tirai" */
+.rv [data-reveal="judul"].in { animation: judul-tirai 1.1s cubic-bezier(.2,.8,.2,1) var(--d, 0ms) backwards; }
+@keyframes judul-tirai { 0% { opacity: 0; clip-path: inset(-30% -12% 100% -12%); transform: translateY(45%); letter-spacing: .12em; } 30% { opacity: 1; } 100% { clip-path: inset(-30% -12% -40% -12%); } }
+
+/* Foto: terbuka dari tengah sambil memperbesar pelan */
+.rv [data-reveal="foto"].in { animation: foto-buka 1.4s cubic-bezier(.2,.75,.2,1) var(--d, 0ms) backwards; }
+@keyframes foto-buka { 0% { opacity: 0; clip-path: inset(12% 12% 12% 12% round 14px); transform: scale(1.08); } 25% { opacity: 1; } 100% { clip-path: inset(-6% -6% -6% -6%); } }
+
+/* Gerak halus terus-menerus (memakai properti translate/rotate/scale tersendiri, jadi tidak menimpa transform template) */
+html.is-open .botani { animation: ayun-botani 7s ease-in-out infinite alternate; }
+html.is-open .botani.b, html.is-open .botani.kanan { animation-duration: 8.5s; animation-delay: -3s; }
+@keyframes ayun-botani { from { rotate: -1.6deg; } to { rotate: 1.8deg; translate: 0 -3px; } }
+html.is-open .ikon-foto { animation: apung 3.6s ease-in-out infinite alternate; }
+@keyframes apung { to { translate: 0 -3px; } }
+html:not(.is-open) [data-open] { animation: denyut 2.4s ease-in-out infinite; }
+@keyframes denyut { 0%, 100% { scale: 1; } 50% { scale: 1.045; } }
+/* Angka hitung mundur berganti dengan efek balik */
+[data-cd].ganti { display: inline-block; animation: angka-balik .5s cubic-bezier(.2,.8,.2,1); }
+@keyframes angka-balik { from { opacity: .2; transform: perspective(300px) rotateX(-80deg) translateY(-30%); } }
+html.mode-edit .botani, html.mode-edit .ikon-foto, html.mode-edit [data-open] { animation: none; }
+
+/* Ikon foto: foto benda asli berlatar transparan (pengganti ikon garis) */
+.ikon-foto { display: inline-block; width: 1.5em; height: 1.5em; object-fit: contain; vertical-align: middle; flex: none; filter: drop-shadow(0 2px 2.5px rgba(0,0,0,.22)); }
+.cakram-putar { transition: filter .3s, opacity .3s; }
+html:not(.musik-on) .cakram-putar { filter: grayscale(.5) drop-shadow(0 2px 2.5px rgba(0,0,0,.22)); opacity: .88; }
+html.musik-on .cakram-putar { animation: cakram-putar 3.2s linear infinite; }
+@keyframes cakram-putar { to { transform: rotate(360deg); } }
+html.musik-on .ikon-ayun { animation: ikon-ayun 1.6s ease-in-out infinite; transform-origin: 50% 85%; }
+@keyframes ikon-ayun { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg) translateY(-1px); } }
 
 /* Toast */
 .u-toast {
@@ -186,7 +237,7 @@ body { background: var(--navy); color: var(--tinta); font: 300 15.5px/1.65 var(-
 .btn.terang:hover { background: #fff; }
 .btn.garis { background: transparent; color: var(--navy); box-shadow: 0 0 0 1px var(--navy) inset; }
 .tautan { font: 500 10px/1 var(--f-isi); letter-spacing: .22em; text-transform: uppercase; color: var(--tinta-2); text-decoration: none; border-bottom: 1px solid var(--garis); padding-bottom: 3px; }
-.pesawat { width: 18px; height: 18px; fill: currentColor; }
+.pesawat { width: 40px; height: 18px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
 .jalur-terbang { position: absolute; pointer-events: none; overflow: visible; }
 .jalur-terbang path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 4 6; }
 .jalur-terbang use { fill: currentColor; }
@@ -233,7 +284,7 @@ html.is-opening .tiket-badan { transform: translateY(-120vh) rotate(4deg); }
 html.is-opening .sampul { background: transparent; }
 html.is-open .sampul { visibility: hidden; }
 .tiket .kepala { display: flex; justify-content: space-between; align-items: center; gap: 10px; font: 500 9.5px/1 var(--f-isi); letter-spacing: .26em; text-transform: uppercase; color: var(--tinta-2); }
-.tiket .kepala .pesawat { width: 16px; height: 16px; color: var(--navy); }
+.tiket .kepala .pesawat { width: 46px; height: 18px; }
 .tiket .samping { position: absolute; left: 10px; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; font: 500 9px/1 var(--f-isi); letter-spacing: .34em; text-transform: uppercase; color: var(--tinta-2); }
 .tiket .globe { margin: 14px auto 6px; }
 .nama-tiket { margin: 6px 0 0; display: grid; font: 400 clamp(34px, 10.5vw, 44px)/1.02 var(--f-judul); letter-spacing: .06em; text-transform: uppercase; color: var(--tinta); }
@@ -341,7 +392,7 @@ html.is-open .sampul { visibility: hidden; }
 .leg .th { font: 400 22px/1 var(--f-judul); color: var(--kertas); }
 .leg .th small { display: block; margin-top: 6px; font: 500 8.5px/1 var(--f-isi); letter-spacing: .22em; color: rgba(242,237,227,.5); }
 .leg h4 { margin: 0 0 4px; display: flex; align-items: center; gap: 8px; font: 500 12.5px/1.3 var(--f-isi); letter-spacing: .2em; text-transform: uppercase; color: var(--kertas); }
-.leg h4 .pesawat { width: 14px; height: 14px; color: rgba(242,237,227,.7); flex: none; }
+.leg h4 .pesawat { width: 34px; height: 14px; flex: none; }
 .leg p { margin: 0; font-size: 14.5px; color: rgba(242,237,227,.72); white-space: pre-line; }
 
 /* Galeri */
@@ -417,12 +468,7 @@ html.musik-on .pemutar .piringan { animation: putar 4s linear infinite; }
 .navigasi { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 6px; border-radius: 12px; background: rgba(19,33,58,.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 0 0 1px rgba(242,237,227,.18) inset, 0 10px 24px rgba(0,0,0,.3); }
 .navigasi button { display: grid; justify-items: center; gap: 4px; min-height: 48px; padding: 6px 2px; border: 0; border-radius: 8px; background: none; color: var(--kertas); cursor: pointer; font: 500 8px/1 var(--f-isi); letter-spacing: .14em; text-transform: uppercase; }
 .navigasi button:hover { background: rgba(242,237,227,.08); }
-.navigasi svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-.navigasi .tombol-musik i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--kertas); color: var(--navy); }
-.navigasi .tombol-musik i svg { width: 11px; height: 11px; fill: currentColor; stroke: none; }
-.navigasi .ik-jeda { display: none; }
-html.musik-on .navigasi .ik-jeda { display: block; }
-html.musik-on .navigasi .ik-putar { display: none; }
+.navigasi img { width: 26px; height: 24px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
 @keyframes putar { to { transform: rotate(360deg); } }
 </style>
 
@@ -430,16 +476,6 @@ html.musik-on .navigasi .ik-putar { display: none; }
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-pesawat" viewBox="0 0 24 24"><path d="M21.5 12.6c0-.7-.6-1.1-1.3-1.1h-5.6L9.8 3.2H7.9l2.5 8.3H5.3L3.6 9.2H2.2l1 3.4-1 3.4h1.4l1.7-2.3h5.1l-2.5 8.3h1.9l4.8-8.3h5.6c.7 0 1.3-.4 1.3-1.1z"/></symbol>
-    <symbol id="i-rumah" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v9H4zM10 20v-5h4v5"/></symbol>
-    <symbol id="i-pasangan" viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 20a5.5 5.5 0 0 1 11 0M13.5 20a4.5 4.5 0 0 1 8 0"/></symbol>
-    <symbol id="i-tiket" viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14 7v10" stroke-dasharray="2 2"/></symbol>
-    <symbol id="i-galeri" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 16l5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="8.5" r="1.4"/></symbol>
-    <symbol id="i-pesan" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
-  </defs>
-</svg>
 
 <!-- ===== SAMPUL: boarding pass ===== -->
 <section class="sampul" aria-label="Sampul undangan">
@@ -447,7 +483,7 @@ html.musik-on .navigasi .ik-putar { display: none; }
   <div class="tiket">
     <div class="tiket-badan gerigi" style="-webkit-mask-size:16px 51%,16px 51%;mask-size:16px 51%,16px 51%">
       <span class="samping" aria-hidden="true">Keberangkatan</span>
-      <div class="kepala"><span data-k="sampul.label"></span><svg class="pesawat" aria-hidden="true"><use href="#i-pesawat"/></svg></div>
+      <div class="kepala"><span data-k="sampul.label"></span><img class="pesawat" src="../aset/ikon/pesawat.webp" alt="" aria-hidden="true"></div>
       <div class="putus" style="margin-top:12px"></div>
       <svg class="globe" viewBox="0 0 100 100" aria-hidden="true">
         <circle class="bulat" cx="50" cy="50" r="40"/>
@@ -474,7 +510,7 @@ html.musik-on .navigasi .ik-putar { display: none; }
         <div><small>Penumpang · Kepada Yth.</small><b data-k="$.tamu"></b></div>
         <svg class="barcode" data-barcode viewBox="0 0 92 38" preserveAspectRatio="none" aria-hidden="true"></svg>
       </div>
-      <button class="btn" type="button" data-open><svg class="pesawat" aria-hidden="true" style="width:14px;height:14px"><use href="#i-pesawat"/></svg><span data-k="sampul.tombol"></span></button>
+      <button class="btn" type="button" data-open><img class="pesawat" src="../aset/ikon/pesawat.webp" alt="" aria-hidden="true" style="width:30px;height:16px"><span data-k="sampul.tombol"></span></button>
     </div>
   </div>
 </section>
@@ -487,7 +523,7 @@ html.musik-on .navigasi .ik-putar { display: none; }
     <p class="teks" data-reveal data-k="pembuka.teks"></p>
     <div class="foto-bulat" data-reveal>
       <div class="foto" data-src="sampul.foto" data-zoom></div>
-      <svg class="jalur-terbang" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M10 20 C 120 70, 260 70, 360 24"/><use href="#i-pesawat" x="356" y="8" width="22" height="22" transform="rotate(-14 367 19)"/></svg>
+      <svg class="jalur-terbang" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M10 20 C 120 70, 260 70, 360 24"/><image href="../aset/ikon/pesawat.webp" x="346.1" y="12.8" width="41.8" height="12.4" transform="rotate(-14 367 19)"/></svg>
     </div>
     <p class="kutipan-kecil" data-reveal data-k="pembuka.kutipan"></p>
   </section>
@@ -574,7 +610,7 @@ html.musik-on .navigasi .ik-putar { display: none; }
     <p class="kecil" data-reveal>Jadwal penerbangan</p>
     <h2 class="judul" data-reveal>Susunan Acara</h2>
     <div class="rundown-wadah">
-      <svg class="jalur-terbang" viewBox="0 0 150 120" aria-hidden="true"><path d="M10 110 C 40 60, 90 90, 120 30"/><use href="#i-pesawat" x="112" y="10" width="22" height="22" transform="rotate(-52 123 21)"/></svg>
+      <svg class="jalur-terbang" viewBox="0 0 150 120" aria-hidden="true"><path d="M10 110 C 40 60, 90 90, 120 30"/><image href="../aset/ikon/pesawat.webp" x="102.1" y="14.8" width="41.8" height="12.4" transform="rotate(-52 123 21)"/></svg>
       <div class="rundown" data-each="rundown">
         <template><div class="rundown-butir" data-reveal="up"><span data-k=".acara"></span><b data-k=".jam"></b></div></template>
       </div>
@@ -599,7 +635,7 @@ html.musik-on .navigasi .ik-putar { display: none; }
     <p class="kecil" data-reveal>Rute kami</p>
     <h2 class="judul" data-reveal>Kisah Perjalanan</h2>
     <div class="rute" data-each="kisah">
-      <template><article class="leg" data-reveal="up"><div class="th" data-k=".tahun"></div><div><h4><svg class="pesawat" aria-hidden="true"><use href="#i-pesawat"/></svg><span data-k=".judul"></span></h4><p data-k=".cerita"></p></div></article></template>
+      <template><article class="leg" data-reveal="up"><div class="th" data-k=".tahun"></div><div><h4><img class="pesawat" src="../aset/ikon/pesawat.webp" alt="" aria-hidden="true"><span data-k=".judul"></span></h4><p data-k=".cerita"></p></div></article></template>
     </div>
   </section>
 
@@ -681,12 +717,12 @@ html.musik-on .navigasi .ik-putar { display: none; }
     <div><b data-k="musik.judul"></b><span data-k="musik.artis"></span></div>
   </div>
   <nav class="navigasi" aria-label="Navigasi undangan">
-    <button type="button" class="tombol-musik" data-musik aria-pressed="false" aria-label="Putar musik"><i><svg class="ik-putar" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="ik-jeda" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></i>Musik</button>
-    <button type="button" data-goto="beranda"><svg aria-hidden="true"><use href="#i-rumah"/></svg>Beranda</button>
-    <button type="button" data-goto="mempelai"><svg aria-hidden="true"><use href="#i-pasangan"/></svg>Mempelai</button>
-    <button type="button" data-goto="acara"><svg aria-hidden="true"><use href="#i-tiket"/></svg>Acara</button>
-    <button type="button" data-goto="galeri"><svg aria-hidden="true"><use href="#i-galeri"/></svg>Galeri</button>
-    <button type="button" data-goto="rsvp"><svg aria-hidden="true"><use href="#i-pesan"/></svg>Ucapan</button>
+    <button type="button" class="tombol-musik" data-musik aria-pressed="false" aria-label="Putar musik"><img class="cakram-putar" src="../aset/ikon/cakram.webp" alt="" aria-hidden="true">Musik</button>
+    <button type="button" data-goto="beranda"><img src="../aset/ikon/pesawat.webp" alt="" aria-hidden="true">Beranda</button>
+    <button type="button" data-goto="mempelai"><img src="../aset/ikon/cincin.webp" alt="" aria-hidden="true">Mempelai</button>
+    <button type="button" data-goto="acara"><img src="../aset/ikon/tiket.webp" alt="" aria-hidden="true">Acara</button>
+    <button type="button" data-goto="galeri"><img src="../aset/ikon/kamera.webp" alt="" aria-hidden="true">Galeri</button>
+    <button type="button" data-goto="rsvp"><img src="../aset/ikon/segel.webp" alt="" aria-hidden="true">Ucapan</button>
   </nav>
 </div>
 
@@ -1012,7 +1048,12 @@ html.musik-on .navigasi .ik-putar { display: none; }
     $$('[data-countdown]').forEach((el) => {
       const target = tanggal(nilai(el.dataset.countdown || 'tanggalUtama', D));
       if (!target) return;
-      const isi = (k, v) => $$(`[data-cd="${k}"]`, el).forEach((x) => (x.textContent = v));
+      const isi = (k, v) => $$(`[data-cd="${k}"]`, el).forEach((x) => {
+        if (x.textContent === v) return;
+        const sudahAda = x.dataset.cdAda;
+        x.textContent = v; x.dataset.cdAda = '1';
+        if (sudahAda && !reduceMotion) { x.classList.remove('ganti'); void x.offsetWidth; x.classList.add('ganti'); }
+      });
       const tick = () => {
         let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
         if (s === 0) el.classList.add('selesai');
@@ -1036,7 +1077,85 @@ html.musik-on .navigasi .ik-putar { display: none; }
   }
   function mulaiReveal() {
     if (!io) return;
+    if (!kartuSiap) { kartuSiap = true; tandaiKartu($('.isi') || document.body); pantauIsiBaru(); }
     $$('[data-reveal]:not(.in)').forEach((el) => io.observe(el));
+  }
+
+  /* Setiap "kartu" (kotak berlatar/berbingkai/berbayang: kartu acara, rekening, ucapan, kutipan, dll.)
+     diberi animasi muncul, tanpa perlu ditandai satu per satu di template. */
+  let kartuSiap = false, gayaKe = 0;
+  const BUKAN_KARTU = /^(BUTTON|A|INPUT|TEXTAREA|SELECT|LABEL|IMG|SVG|VIDEO|IFRAME|CANVAS|SECTION|MAIN|HEADER|FOOTER|NAV|FIGURE|TEMPLATE|SPAN|B|I|EM|STRONG|SMALL|TIME|H1|H2|H3|H4|H5|P|UL|LI)$/;
+  const alfa = (c) => { const m = /rgba?\(([^)]+)\)/.exec(c || ''); if (!m) return 0; const p = m[1].split(/[\s,/]+/).filter(Boolean); return p.length > 3 ? parseFloat(p[3]) : 1; };
+  function berkotak(el, cs) {
+    if (alfa(cs.backgroundColor) > 0.06) return true;
+    if (cs.backgroundImage !== 'none' && !el.matches('.foto, [data-src]')) return true;
+    if (cs.boxShadow !== 'none') return true;
+    if (cs.borderImageSource && cs.borderImageSource !== 'none') return true;
+    const bf = cs.backdropFilter || cs.webkitBackdropFilter;
+    if (bf && bf !== 'none') return true;
+    return ['Top', 'Right', 'Bottom', 'Left'].filter((k) => parseFloat(cs['border' + k + 'Width']) >= 1 && alfa(cs['border' + k + 'Color']) > 0.15).length >= 3;
+  }
+  function calonKartu(el) {
+    if (BUKAN_KARTU.test(el.tagName.toUpperCase()) || el.hidden || el.closest('[aria-hidden="true"], .kertas-foto')) return false;
+    const form = el.closest('[data-rsvp]');
+    if (form && form !== el) return false;
+    if (el.matches('.foto, [data-src], [data-zoom], .lencana')) return false;
+    const r = el.getBoundingClientRect();
+    const lebarLayar = document.documentElement.clientWidth || innerWidth;
+    if (r.width < 130 || r.height < 54 || r.width >= lebarLayar * 0.97) return false;
+    const cs = getComputedStyle(el);
+    if (cs.position === 'absolute' || cs.position === 'fixed' || cs.position === 'sticky' || cs.display === 'contents' || cs.pointerEvents === 'none') return false;
+    return berkotak(el, cs);
+  }
+  function tandaiKartu(akar) {
+    if (!akar || html.classList.contains('mode-edit')) return;
+    const calon = $$('*', akar).filter(calonKartu);
+    const set = new Set(calon);
+    // Wadah yang memuat 2+ kartu lain dianggap latar, bukan kartu: animasikan isinya saja.
+    const wadah = new Set(calon.filter((el) => calon.filter((c) => c !== el && el.contains(c)).length >= 2));
+    const terpilih = calon.filter((el) => {
+      if (wadah.has(el)) return false;
+      for (let p = el.parentElement; p && p !== akar; p = p.parentElement) if (set.has(p) && !wadah.has(p)) return false;
+      return true;
+    });
+    // Gaya muncul bervariasi: tiap kelompok kartu (satu induk) memakai gaya berbeda
+    const GAYA = ['angkat', 'geser', 'mekar', 'balik', 'buka', 'jatuh'];
+    const geser = (location.pathname.split('/').filter(Boolean).pop() || '').split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+    const induk = [];
+    terpilih.forEach((el) => { if (!induk.includes(el.parentElement)) induk.push(el.parentElement); });
+    terpilih.forEach((el) => {
+      const r = el.getAttribute('data-reveal');
+      if (r === null || r === '' || r === 'up' || r === 'down' || r === 'zoom') el.setAttribute('data-reveal', 'kartu');
+      if (el.getAttribute('data-reveal') === 'kartu' && !el.dataset.gaya) {
+        const g = GAYA[(induk.indexOf(el.parentElement) + gayaKe + geser) % GAYA.length];
+        el.dataset.gaya = g;
+        const k = Array.from(el.parentElement.children).filter((c) => terpilih.includes(c)).indexOf(el);
+        if (g === 'geser' || g === 'balik') el.dataset.arah = k % 2 ? 'kanan' : 'kiri';
+      }
+      if (!el.style.getPropertyValue('--d') && el.parentElement) {
+        const sdr = Array.from(el.parentElement.children).filter((c) => terpilih.includes(c));
+        const k = sdr.indexOf(el);
+        if (sdr.length > 1 && k > 0) el.style.setProperty('--d', Math.min(k % 4, 3) * 110 + 'ms');
+      }
+    });
+    gayaKe += induk.length;
+    // Judul bagian & foto juga punya gaya muncul sendiri
+    $$('h2[data-reveal]', akar).forEach((el) => { const r = el.getAttribute('data-reveal'); if (r === '' || r === 'up') el.setAttribute('data-reveal', 'judul'); });
+    $$('[data-reveal]', akar).forEach((el) => {
+      const r = el.getAttribute('data-reveal');
+      if ((r === '' || r === 'up' || r === 'zoom') && el.matches('figure, .foto, [data-zoom], .bingkai, .potret') && !el.closest('[aria-hidden="true"]')) el.setAttribute('data-reveal', 'foto');
+    });
+  }
+  function pantauIsiBaru() {
+    const akar = $('.isi') || document.body;
+    if (!('MutationObserver' in window)) return;
+    new MutationObserver((ms) => {
+      const baru = [];
+      ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1 && n.tagName !== 'TEMPLATE') baru.push(n); }));
+      if (!baru.length) return;
+      baru.forEach((n) => { if (n.parentElement) tandaiKartu(n.parentElement); });
+      $$('[data-reveal]:not(.in)', akar).forEach((el) => io.observe(el));
+    }).observe(akar, { childList: true, subtree: true });
   }
 
   /* ---------- galeri / lightbox ---------- */
@@ -1260,7 +1379,7 @@ html.musik-on .navigasi .ik-putar { display: none; }
     svg.innerHTML = `<defs><path id="${id}" d="M60 60 m-41 0 a41 41 0 1 1 82 0 a41 41 0 1 1 -82 0"/></defs>
       <circle cx="60" cy="60" r="54" stroke-width="1.6"/><circle cx="60" cy="60" r="31" stroke-width="1"/>
       <text><textPath href="#${id}" startOffset="0">${esc(nama)} · ${esc(tgl)} · ${esc(((D.perjalanan || {}).tujuan || '').toUpperCase())} ·</textPath></text>
-      <use href="#i-pesawat" x="48" y="42" width="24" height="24" fill="currentColor" transform="rotate(-30 60 54)"/>
+      <path d="M21.5 12.6c0-.7-.6-1.1-1.3-1.1h-5.6L9.8 3.2H7.9l2.5 8.3H5.3L3.6 9.2H2.2l1 3.4-1 3.4h1.4l1.7-2.3h5.1l-2.5 8.3h1.9l4.8-8.3h5.6c.7 0 1.3-.4 1.3-1.1z" fill="currentColor" stroke="none" transform="rotate(-30 60 54) translate(48 42)"/>
       <text class="tengah" x="60" y="78" text-anchor="middle">${esc((D.perjalanan || {}).kode || '')}</text>`;
   }
   function gambarBarcode(svg, seed) {

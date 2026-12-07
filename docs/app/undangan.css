@@ -200,11 +200,8 @@
 /* ---------- tombol musik ---------- */
 .u-musik { position: fixed; z-index: 40; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; padding: 0; border-radius: 50%; border: 1px solid var(--u-aksen); background: var(--u-kertas); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.12); opacity: 0; transition: opacity .6s; cursor: pointer; }
 .u-terbuka .u-musik { opacity: 1; }
-.u-musik svg { width: 26px; height: 30px; }
-.u-musik path { fill: none; stroke: var(--u-aksen); stroke-width: 3; stroke-linecap: round; }
-.u-musik-on .u-musik svg { animation: u-putar 9s linear infinite; }
-.u-musik::after { content: ""; position: absolute; left: 9px; right: 9px; top: 50%; height: 1px; background: var(--u-aksen); transform: rotate(-45deg); transition: opacity .3s; }
-.u-musik-on .u-musik::after { opacity: 0; }
+.u-musik img { width: 38px; height: 38px; object-fit: contain; filter: grayscale(.5) drop-shadow(0 2px 3px rgba(0,0,0,.3)); transition: filter .3s; }
+.u-musik-on .u-musik img { filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); animation: u-putar 3.2s linear infinite; }
 @keyframes u-putar { to { transform: rotate(360deg); } }
 
 /* ---------- reveal ---------- */

@@ -177,9 +177,10 @@ html.is-opening .sampul { opacity: 0; visibility: hidden; }
 .panggung-sampul { position: relative; z-index: 2; width: min(400px, 100%); min-height: 100%; margin: 0 auto; display: grid; grid-template-rows: auto minmax(110px, 1fr) auto auto; justify-items: center; text-align: center;
   padding: max(18px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) max(22px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); }
 .kepala-sampul { display: grid; justify-items: center; }
-.blencong { width: 46px; height: 34px; }
-.blencong svg { width: 100%; height: 100%; overflow: visible; }
-.blencong .api { transform-box: fill-box; transform-origin: 50% 100%; animation: api 1.8s ease-in-out infinite; }
+.blencong { position: relative; width: 44px; height: 62px; }
+.blencong img { position: relative; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,.5)) brightness(1.05); }
+.blencong::before { content: ""; position: absolute; left: 50%; top: -14px; width: 76px; height: 76px; margin-left: -38px; border-radius: 50%; background: radial-gradient(circle, rgba(255,230,168,.85), rgba(255,207,120,0) 68%); }
+.blencong .api { position: absolute; z-index: 1; left: 50%; top: -9px; width: 9px; height: 15px; margin-left: -4.5px; border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%; background: radial-gradient(circle at 50% 70%, #fff6d8, #ffd27a 55%, #f39a35); box-shadow: 0 0 10px 3px rgba(255,200,110,.7); transform-origin: 50% 100%; animation: api 1.8s ease-in-out infinite; }
 @keyframes api { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(.92, 1.12); } 55% { transform: scale(1.06, .9); } 80% { transform: scale(.96, 1.05); } }
 .kepala-sampul .jawa { margin-top: 6px; font-size: 15px; color: var(--prada-2); }
 .kepala-sampul .label { margin-top: 6px; color: rgba(248,242,231,.86); }
@@ -416,10 +417,9 @@ html.is-open .pemutar.tampil { opacity: 1; transform: none; }
 .navigasi button b { font: 600 15px/1 var(--f-jawa); color: var(--prada); }
 .navigasi button:hover { background: rgba(220,170,82,.12); color: var(--kelir); }
 .navigasi .tombol-musik { color: var(--prada-2); }
-.navigasi .tombol-musik svg { width: 26px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; }
-html.musik-on .navigasi .tombol-musik .pencon { animation: pencon 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-html.musik-on .navigasi .tombol-musik .pencon:nth-of-type(2) { animation-delay: -.4s; }
-html.musik-on .navigasi .tombol-musik .pencon:nth-of-type(3) { animation-delay: -.8s; }
+.navigasi .tombol-musik img { width: 40px; height: 18px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+html.musik-on .navigasi .tombol-musik img { animation: tabuh 0.6s ease-in-out infinite; }
+@keyframes tabuh { 50% { transform: translateY(-1.5px) scale(1.04); } }
 @keyframes pencon { 50% { transform: translateY(-2px); } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -462,13 +462,7 @@ html.musik-on .navigasi .tombol-musik .pencon:nth-of-type(3) { animation-delay: 
   <div class="sinar-blencong" aria-hidden="true"></div>
   <div class="panggung-sampul">
     <div class="kepala-sampul">
-      <div class="blencong" aria-hidden="true">
-        <svg viewBox="0 0 54 40"><defs><radialGradient id="sinar"><stop offset="0" stop-color="#ffe6a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf78" stop-opacity="0"/></radialGradient></defs>
-          <circle cx="27" cy="12" r="22" fill="url(#sinar)"/>
-          <path class="api" d="M27 2 C31 8 31 13 27 17 C23 13 23 8 27 2 Z" fill="#ffd98a"/>
-          <path d="M10 18 C14 24 40 24 44 18 L41 26 C36 30 18 30 13 26 Z M23 30 H31 L29 38 H25 Z" fill="#dcaa52"/>
-        </svg>
-      </div>
+      <div class="blencong" aria-hidden="true"><i class="api"></i><img src="../aset/ikon/blencong.webp" alt=""></div>
       <span class="jawa" data-k="pagelaran.aksara"></span>
       <span class="label" data-k="pagelaran.judul"></span>
     </div>
@@ -750,7 +744,7 @@ html.musik-on .navigasi .tombol-musik .pencon:nth-of-type(3) { animation-delay: 
 <div class="dok">
   <div class="pemutar" aria-live="polite"><b>Gamelan</b><span data-k="musik.judul"></span> · <span data-k="musik.artis"></span></div>
   <nav class="navigasi" aria-label="Babak pagelaran">
-    <button type="button" class="tombol-musik" data-musik aria-pressed="false" aria-label="Putar gamelan"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M2 17 H28 M4 17 L6 11 H24 L26 17"/><circle class="pencon" cx="9" cy="8.5" r="2.5"/><circle class="pencon" cx="15" cy="8.5" r="2.5"/><circle class="pencon" cx="21" cy="8.5" r="2.5"/></svg>Gamelan</button>
+    <button type="button" class="tombol-musik" data-musik aria-pressed="false" aria-label="Putar gamelan"><img src="../aset/ikon/bonang.webp" alt="" aria-hidden="true">Gamelan</button>
     <button type="button" data-goto="beranda"><b>꧑</b>Jejer</button>
     <button type="button" data-goto="mempelai"><b>꧒</b>Paraga</button>
     <button type="button" data-goto="acara"><b>꧓</b>Wanci</button>

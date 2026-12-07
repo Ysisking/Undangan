@@ -174,7 +174,7 @@ html.is-opening .sampul .bawah-sampul { opacity: 0; }
 .depan .mast { margin-top: 6px; font-size: clamp(46px, 14vw, 60px); }
 .depan .mast-baris { margin-bottom: 18px; }
 .cuaca { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; margin: 0 0 16px; padding: 8px 10px; border: 1px solid var(--garis); font: 400 11.5px/1.35 var(--f-mono); }
-.cuaca svg { width: 30px; height: 30px; fill: none; stroke: var(--biru); stroke-width: 1.4; }
+.cuaca img { width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 0 6px rgba(255,150,40,.45)); animation: cakram-putar 40s linear infinite; }
 .judul-utama { margin: 0; font: 900 clamp(32px, 9.6vw, 42px)/1 var(--f-judul); letter-spacing: -.015em; text-wrap: balance; }
 .depan .lead { margin-top: 12px; }
 .penulis { margin: 10px 0 14px; font: 500 10.5px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-2); }
@@ -337,8 +337,9 @@ html.is-open .pemutar.tampil { opacity: 1; transform: none; }
 .navigasi button:hover { background: var(--kertas-2); }
 .navigasi .tombol-musik { background: var(--tinta); color: var(--kertas); }
 .navigasi .tombol-musik:hover { background: var(--biru); }
-.navigasi .tombol-musik svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; }
-html.musik-on .navigasi .tombol-musik .gelombang { animation: siar 1.4s ease-in-out infinite; }
+.navigasi .tombol-musik img { width: 30px; height: 22px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+html.musik-on .navigasi .tombol-musik img { animation: siar-radio 1.4s ease-in-out infinite; }
+@keyframes siar-radio { 50% { transform: translateY(-2px) rotate(-3deg); } }
 @keyframes siar { 50% { opacity: .2; } }
 </style>
 
@@ -372,7 +373,7 @@ html.musik-on .navigasi .tombol-musik .gelombang { animation: siar 1.4s ease-in-
     <div class="mast-kecil"><span data-k="koran.edisi"></span><span data-k="koran.harga"></span></div>
     <div class="mast" data-k="koran.nama"></div>
     <div class="mast-baris"><span data-k="koran.kota"></span><span data-k="tanggalUtama|panjang"></span></div>
-    <div class="cuaca"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4M14 24h12a4 4 0 0 0 0-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 14 24z"/></svg><span><b>Prakiraan cuaca hari H:</b> <span data-k="koran.cuaca"></span></span></div>
+    <div class="cuaca"><img src="../aset/ikon/matahari.webp" alt="" aria-hidden="true"><span><b>Prakiraan cuaca hari H:</b> <span data-k="koran.cuaca"></span></span></div>
     <h2 class="judul-utama" data-reveal data-k="koran.judul"></h2>
     <p class="lead" data-reveal data-k="koran.subjudul"></p>
     <p class="penulis" data-k="koran.penulis"></p>
@@ -552,7 +553,7 @@ html.musik-on .navigasi .tombol-musik .gelombang { animation: siar 1.4s ease-in-
 <div class="dok">
   <div class="pemutar" aria-live="polite"><b>Sedang mengudara:</b> <span data-k="musik.judul"></span> · <span data-k="musik.artis"></span></div>
   <nav class="navigasi" aria-label="Halaman koran">
-    <button type="button" class="tombol-musik" data-musik aria-pressed="false" aria-label="Putar radio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="1.5"/><path d="M7 9l9-5"/><circle cx="15.5" cy="14.5" r="2.5"/><path class="gelombang" d="M6.5 13h4M6.5 16h4"/></svg>Radio</button>
+    <button type="button" class="tombol-musik" data-musik aria-pressed="false" aria-label="Putar radio"><img src="../aset/ikon/radio.webp" alt="" aria-hidden="true">Radio</button>
     <button type="button" data-goto="beranda"><b>1</b>Utama</button>
     <button type="button" data-goto="mempelai"><b>2</b>Profil</button>
     <button type="button" data-goto="acara"><b>3</b>Agenda</button>

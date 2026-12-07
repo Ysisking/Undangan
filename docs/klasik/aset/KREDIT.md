@@ -95,3 +95,43 @@ Rekaman dipotong (maks. ±5 menit), diberi fade, dan dinormalkan volumenya. Judu
 | `tekstur-keramik.webp`, `pita-kaligrafi.webp` | Dipotong dari `islami-mihrab.webp` (lihat di atas) | CC BY-SA 4.0 | Mihrab |
 | `tekstur-tatahan.webp` | Dipotong dari `wayang-gunungan.webp` | sama dengan berkas asal | Pagelaran |
 | `sobek-*.png` | Masker tepi kertas sobek, dibuat sendiri | bebas dipakai | semua bingkai kertas |
+
+## Rangkaian mawar asli (`dusty/`, `rasi/`)
+
+Bunga dipotong dari foto lalu disusun ulang menjadi rangkaian; untuk Rasi sebagian kelopak diwarnai hijau zamrud. Semua dari Wikimedia Commons.
+
+| Foto asal | Pembuat | Lisensi | Dipakai di |
+| --- | --- | --- | --- |
+| "Blanche Rose on black background.jpg" | Filo gèn' | CC BY-SA 4.0 | `mawar-gugus-*.webp` (Dusty Rose, Rasi) |
+| "Rose in the dark.jpg" | SzinNapalm | CC BY 4.0 | `mawar-gugus-*.webp`, `mawar-tunggal.webp` |
+| "White rose with black background.jpg" | Alnrhh | CC BY 4.0 | `mawar-gugus-*.webp` |
+| "Rose-on-white-background.jpg" (daun) | Paolo Neo | Domain publik | `mawar-gugus-*.webp`, `ikon/hati.webp` |
+| `dusty/sobek-tepi-*.png`, `dusty/bingkai-gading.svg` | dibuat sendiri | bebas dipakai | Dusty Rose, Rasi |
+
+## Ikon foto benda asli (`ikon/`)
+
+Setiap ikon adalah potongan foto benda nyata dari Wikimedia Commons (latar dihapus, sebagian dipangkas atau diwarnai ulang).
+
+| Berkas | Foto asal | Pembuat | Lisensi |
+| --- | --- | --- | --- |
+| `cakram.webp` (label diwarnai krem) | "12in-Vinyl-LP-Record-Angle.jpg" | Evan-Amos | Domain publik |
+| `segel.webp` | "1842 wax seal of hat maker guild in Sombor.jpg" | dipindai oleh Ravnoplov | Domain publik |
+| `cincin.webp` | "Wedding rings photo by Litho Printers.jpg" | Litho Printers | CC BY 2.0 |
+| `kamera.webp` | "Retro items on white table (Unsplash).jpg" | Dmitry Ratushny | CC0 |
+| `gelas.webp` | "Light-flower-sparkler-celebration-cup-drink.jpg" | tidak diketahui | CC0 |
+| `bonang.webp` | "COLLECTIE TROPENMUSEUM Reeks van tien kleine gongs … gamelan Slendro TMnr 500-19.jpg" | Tropenmuseum | CC BY-SA 3.0 |
+| `blencong.webp` | "TDKGM 02.237 Blencong 1.jpg" | Muhamad Abdu | CC BY-SA 3.0 |
+| `fanus.webp` | "Fanous Ramadan (cropped).jpg" | Ibrahim.ID | CC BY-SA 3.0 |
+| `radio.webp` | "Vintage General Electric Table Clock AM Radio, Model 50 … (13833685315) (2).jpg" | Joe Haupt | CC BY 2.0 |
+| `tiket.webp` | "BM ticket 1777.jpg" | Aalfons | CC0 |
+| `mobil.webp` | "Orange car and small airplane on white background (52136480965).jpg" | Jernej Furman | CC BY 2.0 |
+| `pesawat.webp` (dicerminkan) | "An-124 RA-82028 in formation with Su-27 09-May-2010.jpg" | Sergey Kustov | CC BY-SA 3.0 |
+| `matahari.webp` | "The Sun by the Atmospheric Imaging Assembly of NASA's Solar Dynamics Observatory - 20100819.jpg" | NASA/SDO (AIA) | Domain publik |
+| `makan.webp` | "Teller - Besteck zum Ende des Essens abgelegt-150949.jpg" | Raimond Spekking | CC BY-SA 4.0 |
+| `peta.webp` | "Map tack uninserted.jpg" | Arlo James Barnes | Domain publik |
+| `masjid.webp` | "Masjid raya baiturahman aceh.jpg" | Dicky Herlambang | CC0 |
+| `kado.webp` | "William Barry's Princess Mary brass gift box, Christmas 1914.jpg" | Europeana | Domain publik |
+| `kalender.webp` | "February 1902 calendar with Starling - Theo van Hoytema.jpg" | Theo van Hoytema | Domain publik |
+| `bintang.webp` (diwarnai emas) | "Star Christmas ornament.jpg" | Olugold | CC BY-SA 4.0 |
+| `kasur.webp` | "Neck pillow on a white background at a school.jpg" | Curpharar | CC BY-SA 4.0 |
+| `hati.webp` | "Rose-on-white-background.jpg" | Paolo Neo | Domain publik |

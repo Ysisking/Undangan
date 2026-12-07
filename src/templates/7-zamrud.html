@@ -135,8 +135,8 @@ body { background: var(--hijau) var(--butir); color: var(--tinta); font: 400 15p
 .ranting-emas path.d { fill: var(--emas); fill-opacity: .25; }
 .lencana { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--hijau); color: var(--emas-2); box-shadow: 0 0 0 1px var(--emas) inset, 0 0 0 3px var(--krem), 0 0 0 4px rgba(196,165,106,.45); }
 .hijau-latar .lencana { background: var(--hijau-2); box-shadow: 0 0 0 1px var(--emas) inset; }
-.lencana svg { width: 22px; height: 22px; }
-.ikon svg { display: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.lencana img { width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
+.ikon img { display: none; }
 .ikon[data-ikon="cincin"] .i-cincin, .ikon[data-ikon="gelas"] .i-gelas, .ikon[data-ikon="kamera"] .i-kamera, .ikon[data-ikon="makan"] .i-makan,
 .ikon[data-ikon="musik"] .i-musik, .ikon[data-ikon="bintang"] .i-bintang, .ikon[data-ikon="mobil"] .i-mobil, .ikon[data-ikon="kasur"] .i-kasur,
 .ikon[data-ikon="masjid"] .i-masjid, .ikon[data-ikon="hati"] .i-hati, .ikon[data-ikon="kado"] .i-kado, .ikon[data-ikon="peta"] .i-peta { display: block; }
@@ -231,7 +231,7 @@ html.is-opening .sampul { opacity: 0; visibility: hidden; }
 .orang .nl { margin: 6px 0 0; font: 500 19px/1.3 var(--f-judul); color: var(--tinta); }
 .orang p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--tinta-2); }
 .ig { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(196,165,106,.7); font: 600 11px/1 var(--f-label); letter-spacing: .06em; color: var(--hijau); text-decoration: none; }
-.ig svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.ig img { width: 18px; height: 18px; object-fit: contain; }
 .dan-besar { font: italic 400 64px/.8 var(--f-tulis); color: var(--emas); margin: 18px 0 14px; }
 
 /* Hitung mundur */
@@ -263,7 +263,7 @@ html.is-opening .sampul { opacity: 0; visibility: hidden; }
 .rundown::before { content: ""; position: absolute; left: 50%; top: 18px; bottom: 18px; width: 1px; background: linear-gradient(var(--emas), rgba(196,165,106,.2)); }
 .rundown-butir { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); gap: 14px; align-items: center; }
 .rundown-butir .lencana { width: 44px; height: 44px; grid-column: 2; grid-row: 1; }
-.rundown-butir .lencana svg { width: 19px; height: 19px; }
+.rundown-butir .lencana img { width: 31px; height: 31px; }
 .rundown-butir b { grid-column: 1; grid-row: 1; text-align: right; font: 400 22px/1 var(--f-judul); color: var(--hijau); font-variant-numeric: lining-nums; }
 .rundown-butir span { grid-column: 3; grid-row: 1; text-align: left; font: 500 13.5px/1.35 var(--f-isi); color: var(--tinta); }
 
@@ -375,51 +375,23 @@ html.mode-edit .warna-butir .kode { display: block; }
 html.is-open .dok { transform: translate(-50%, 0); }
 .pemutar { position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 14px 8px 8px; border-radius: 14px; background: rgba(30,57,46,.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--krem); box-shadow: 0 0 0 1px rgba(196,165,106,.55) inset, 0 10px 24px rgba(0,0,0,.25); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .5s, transform .5s; }
 html.is-open .pemutar.tampil { opacity: 1; transform: none; }
-.piringan { width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle, var(--emas) 0 3px, var(--hijau) 3.5px 7px, #10241c 7.5px); box-shadow: 0 0 0 1px var(--emas) inset; }
+.piringan { width: 38px; height: 38px; border-radius: 50%; background: url("../aset/ikon/cakram.webp") center / contain no-repeat; }
 html.musik-on .piringan { animation: putar 4s linear infinite; }
 .pemutar div { min-width: 0; }
 .pemutar b { display: block; font: 500 13.5px/1.25 var(--f-isi); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pemutar span { display: block; font: 400 12px/1.25 var(--f-isi); color: rgba(244,239,229,.62); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .navigasi .tombol-musik { position: relative; }
-.navigasi .tombol-musik i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--hijau); color: var(--emas-2); }
-.navigasi .tombol-musik i svg { width: 11px; height: 11px; fill: currentColor; stroke: none; }
-.navigasi .ik-jeda { display: none; }
-html.musik-on .navigasi .ik-jeda { display: block; }
-html.musik-on .navigasi .ik-putar { display: none; }
-html.musik-on .navigasi .tombol-musik i { animation: denyut 2s ease-in-out infinite; }
 @keyframes denyut { 50% { box-shadow: 0 0 0 4px rgba(196,165,106,.35); } }
 .navigasi { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 6px; border-radius: 16px; background: var(--krem); box-shadow: 0 0 0 1px rgba(196,165,106,.7) inset, 0 10px 24px rgba(0,0,0,.22); }
 .navigasi button { display: grid; justify-items: center; gap: 4px; min-height: 48px; padding: 6px 2px; border: 0; border-radius: 10px; background: none; color: var(--hijau); cursor: pointer; font: 600 8.5px/1 var(--f-label); letter-spacing: .1em; text-transform: uppercase; }
 .navigasi button:hover { background: rgba(196,165,106,.16); }
-.navigasi svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.navigasi img { width: 24px; height: 24px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,0,0,.2)); }
 @keyframes putar { to { transform: rotate(360deg); } }
 .musik-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>
 
 <!--@BODY-->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-cincin" viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 5.5l2-2 2 2-2 2z"/></symbol>
-    <symbol id="i-gelas" viewBox="0 0 24 24"><path d="M5 4h5l-.6 5.5a2 2 0 0 1-3.8 0zM14 4h5l-.6 5.5a2 2 0 0 1-3.8 0zM7.5 11.5V19M16.5 11.5V19M5.5 19.5h4M14.5 19.5h4M11 2.5l1 1.2M13 2.5l-1 1.2"/></symbol>
-    <symbol id="i-kamera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></symbol>
-    <symbol id="i-makan" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1.5-3 4-3 7v3h3"/></symbol>
-    <symbol id="i-musik" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
-    <symbol id="i-bintang" viewBox="0 0 24 24"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6zM18.5 16l.7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7z"/></symbol>
-    <symbol id="i-mobil" viewBox="0 0 24 24"><path d="M4 16v-4l2-5h12l2 5v4zM4 16v2.5M20 16v2.5M6.5 12h11"/><circle cx="7.5" cy="14.2" r=".8"/><circle cx="16.5" cy="14.2" r=".8"/></symbol>
-    <symbol id="i-kasur" viewBox="0 0 24 24"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></symbol>
-    <symbol id="i-masjid" viewBox="0 0 24 24"><path d="M5 20V12a7 7 0 0 1 14 0v8zM12 5V2.5M3 20h18M10 20v-4a2 2 0 0 1 4 0v4"/></symbol>
-    <symbol id="i-hati" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
-    <symbol id="i-kado" viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1s4 1 5 1zM12 7c1.5-3 5-3.5 5-1s-4 1-5 1z"/></symbol>
-    <symbol id="i-peta" viewBox="0 0 24 24"><path d="M12 21s6-5.5 6-11a6 6 0 0 0-12 0c0 5.5 6 11 6 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
-    <symbol id="i-rumah" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v9H4zM10 20v-5h4v5"/></symbol>
-    <symbol id="i-pasangan" viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 20a5.5 5.5 0 0 1 11 0M13.5 20a4.5 4.5 0 0 1 8 0"/></symbol>
-    <symbol id="i-kalender" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></symbol>
-    <symbol id="i-galeri" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 16l5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="8.5" r="1.4"/></symbol>
-    <symbol id="i-pesan" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
-    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6"/></symbol>
-  </defs>
-</svg>
-<template id="ikon-set"><svg class="i-cincin"><use href="#i-cincin"/></svg><svg class="i-gelas"><use href="#i-gelas"/></svg><svg class="i-kamera"><use href="#i-kamera"/></svg><svg class="i-makan"><use href="#i-makan"/></svg><svg class="i-musik"><use href="#i-musik"/></svg><svg class="i-bintang"><use href="#i-bintang"/></svg><svg class="i-mobil"><use href="#i-mobil"/></svg><svg class="i-kasur"><use href="#i-kasur"/></svg><svg class="i-masjid"><use href="#i-masjid"/></svg><svg class="i-hati"><use href="#i-hati"/></svg><svg class="i-kado"><use href="#i-kado"/></svg><svg class="i-peta"><use href="#i-peta"/></svg></template>
+<template id="ikon-set"><img class="i-cincin" src="../aset/ikon/cincin.webp" alt=""><img class="i-gelas" src="../aset/ikon/gelas.webp" alt=""><img class="i-kamera" src="../aset/ikon/kamera.webp" alt=""><img class="i-makan" src="../aset/ikon/makan.webp" alt=""><img class="i-musik" src="../aset/ikon/cakram.webp" alt=""><img class="i-bintang" src="../aset/ikon/bintang.webp" alt=""><img class="i-mobil" src="../aset/ikon/mobil.webp" alt=""><img class="i-kasur" src="../aset/ikon/kasur.webp" alt=""><img class="i-masjid" src="../aset/ikon/masjid.webp" alt=""><img class="i-hati" src="../aset/ikon/hati.webp" alt=""><img class="i-kado" src="../aset/ikon/kado.webp" alt=""><img class="i-peta" src="../aset/ikon/peta.webp" alt=""></template>
 
 <!-- ===== SAMPUL ===== -->
 <section class="sampul" aria-label="Sampul undangan">
@@ -468,7 +440,7 @@ html.musik-on .navigasi .tombol-musik i { animation: denyut 2s ease-in-out infin
         <div class="nl" data-k="$.a.nama"></div>
         <div class="pita-nama" data-k="$.a.keterangan"></div>
         <p><span data-k="$.a.ayah"></span><br>&amp; <span data-k="$.a.ibu"></span></p>
-        <a class="ig" data-href="$.a.instagram|igurl"><svg aria-hidden="true"><use href="#i-ig"/></svg><span data-k="$.a.instagram|ig"></span></a>
+        <a class="ig" data-href="$.a.instagram|igurl"><img src="../aset/ikon/kamera.webp" alt="" aria-hidden="true"><span data-k="$.a.instagram|ig"></span></a>
       </article>
       <div class="dan-besar" data-reveal="zoom" aria-hidden="true">&amp;</div>
       <article class="orang" data-reveal="up">
@@ -477,7 +449,7 @@ html.musik-on .navigasi .tombol-musik i { animation: denyut 2s ease-in-out infin
         <div class="nl" data-k="$.b.nama"></div>
         <div class="pita-nama" data-k="$.b.keterangan"></div>
         <p><span data-k="$.b.ayah"></span><br>&amp; <span data-k="$.b.ibu"></span></p>
-        <a class="ig" data-href="$.b.instagram|igurl"><svg aria-hidden="true"><use href="#i-ig"/></svg><span data-k="$.b.instagram|ig"></span></a>
+        <a class="ig" data-href="$.b.instagram|igurl"><img src="../aset/ikon/kamera.webp" alt="" aria-hidden="true"><span data-k="$.b.instagram|ig"></span></a>
       </article>
     </div>
   </section>
@@ -620,7 +592,7 @@ html.musik-on .navigasi .tombol-musik i { animation: denyut 2s ease-in-out infin
   <!-- Hadiah -->
   <section class="bagian hijau-latar hadiah" id="hadiah" data-if="hadiah" style="margin-top:34px">
     <svg class="lengkung atas ke-hijau" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C 120 0, 280 0, 400 34 Z" fill="currentColor"/></svg>
-    <div class="lencana ikon" data-ikon="kado" data-reveal><svg class="i-kado"><use href="#i-kado"/></svg></div>
+    <div class="lencana ikon" data-ikon="kado" data-reveal><img class="i-kado" src="../aset/ikon/kado.webp" alt=""></div>
     <h2 class="judul" data-reveal>Tanda Kasih</h2>
     <p class="teks" data-reveal data-k="hadiah.teks"></p>
     <div class="rek-list" data-each="hadiah.rekening">
@@ -659,12 +631,12 @@ html.musik-on .navigasi .tombol-musik i { animation: denyut 2s ease-in-out infin
     <div><b data-k="musik.judul"></b><span data-k="musik.artis"></span></div>
   </div>
   <nav class="navigasi" aria-label="Navigasi undangan">
-    <button type="button" class="tombol-musik" data-musik aria-pressed="false" aria-label="Putar musik"><i><svg class="ik-putar" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="ik-jeda" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></i>Musik</button>
-    <button type="button" data-goto="beranda"><svg aria-hidden="true"><use href="#i-rumah"/></svg>Beranda</button>
-    <button type="button" data-goto="mempelai"><svg aria-hidden="true"><use href="#i-pasangan"/></svg>Mempelai</button>
-    <button type="button" data-goto="acara"><svg aria-hidden="true"><use href="#i-kalender"/></svg>Acara</button>
-    <button type="button" data-goto="galeri"><svg aria-hidden="true"><use href="#i-galeri"/></svg>Galeri</button>
-    <button type="button" data-goto="rsvp"><svg aria-hidden="true"><use href="#i-pesan"/></svg>Ucapan</button>
+    <button type="button" class="tombol-musik" data-musik aria-pressed="false" aria-label="Putar musik"><img class="cakram-putar" src="../aset/ikon/cakram.webp" alt="" aria-hidden="true">Musik</button>
+    <button type="button" data-goto="beranda"><img src="../aset/ikon/hati.webp" alt="" aria-hidden="true">Beranda</button>
+    <button type="button" data-goto="mempelai"><img src="../aset/ikon/cincin.webp" alt="" aria-hidden="true">Mempelai</button>
+    <button type="button" data-goto="acara"><img src="../aset/ikon/kalender.webp" alt="" aria-hidden="true">Acara</button>
+    <button type="button" data-goto="galeri"><img src="../aset/ikon/kamera.webp" alt="" aria-hidden="true">Galeri</button>
+    <button type="button" data-goto="rsvp"><img src="../aset/ikon/segel.webp" alt="" aria-hidden="true">Ucapan</button>
   </nav>
 </div>
 
