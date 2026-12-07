@@ -13,6 +13,9 @@ mengikuti lisensi foto aslinya.
 | `wayang-arjuna-bayang.webp` (siluet berukir, dibalik kiri–kanan) | "COLLECTIE TROPENMUSEUM Wajangpop voorstellende Arjuna TMnr 4670-3", Tropenmuseum (Nationaal Museum van Wereldculturen), via Wikimedia Commons | CC BY-SA 3.0 |
 | `wayang-sumbadra-bayang.webp` (siluet berukir) | "COLLECTIE TROPENMUSEUM Wajangpop voorstellende Sumbadra TMnr 3582-36", Tropenmuseum, via Wikimedia Commons | CC BY-SA 3.0 |
 | `wayang-gunungan-emas.webp` (warna dihangatkan) | "COLLECTIE TROPENMUSEUM Wajangfiguur met twee slangen dat als pauzefiguur fungeert TMnr 2267-176", Tropenmuseum, via Wikimedia Commons | CC BY-SA 3.0 |
+| `wayang-cakil-bayang.webp` (siluet berukir) | "COLLECTIE TROPENMUSEUM Wajangpop voorstellend Cakil TMnr 4833-67", Tropenmuseum, via Wikimedia Commons | CC BY-SA 3.0 |
+| `wayang-semar-bayang.webp` (siluet, dibalik kiri–kanan) | "COLLECTIE TROPENMUSEUM Wajang kulit pop voorstellende Semar TMnr 8-251", Tropenmuseum, via Wikimedia Commons | CC BY-SA 3.0 |
+| `wayang-bagong-bayang.webp` (siluet berukir) | "COLLECTIE TROPENMUSEUM Wajangpop voorstellende Bagong TMnr 3582-16", Tropenmuseum, via Wikimedia Commons | CC BY-SA 3.0 |
 | `bingkai/tekstur-kelir.webp` | Tekstur kain kelir, dibuat sendiri | bebas dipakai |
 
 CC BY-SA 3.0 mewajibkan pencantuman kredit. Karena itu template Pagelaran

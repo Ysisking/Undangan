@@ -30,7 +30,7 @@ window.UNDANGAN = {
     pria: '../aset/wayang-arjuna-bayang.webp',
     putri: '../aset/wayang-sumbadra-bayang.webp',
     kayon: '../aset/wayang-gunungan-emas.webp',
-    kredit: 'Foto wayang Arjuna, Sumbadra & gunungan: koleksi Tropenmuseum, CC BY-SA 3.0',
+    kredit: 'Foto wayang (Arjuna, Sumbadra, Semar, Bagong, Cakil, gunungan): koleksi Tropenmuseum, CC BY-SA 3.0',
   },
   narasi: {
     jawa: 'Kocap kacarita, ing tlatah Surakarta wonten satriya bagus Damar lan putri ayu Kinanthi. Sinawang saking tebih, katingal kados sekar kaliyan kumbang ingkang tansah manunggal.',
@@ -53,6 +53,23 @@ window.UNDANGAN = {
     { nama: 'Pahargyan', tanggal: '2027-05-15', mulai: '11.00', selesai: '14.00', zona: 'WIB',
       tempat: 'Gedung Wayang Orang Sriwedari', alamat: 'Jl. Slamet Riyadi No. 275, Sriwedari, Laweyan, Surakarta', peta: 'https://maps.google.com/?q=Gedung+Wayang+Orang+Sriwedari' },
   ],
+  // Selingan di tengah pagelaran. Kosongkan gambar untuk menyembunyikan tokohnya.
+  garagara: {
+    label: 'Selingan · Gara-gara',
+    judul: 'Goro-goro!',
+    kiri: '../aset/wayang-semar-bayang.webp',
+    kanan: '../aset/wayang-bagong-bayang.webp',
+    ucapKiri: 'Mbregegeg ugeg-ugeg… Monggo sami rawuh!',
+    ucapKanan: 'Ampun kesupen paring pangestu nggih!',
+    teks: 'Para punakawan ikut bersuka cita. Semar dan Bagong mengajak Bapak/Ibu/Saudara/i hadir dan memberi doa restu.',
+  },
+  perangKembang: {
+    label: 'Selingan · Perang Kembang',
+    judul: 'Rintangan Telah Dilalui',
+    kiri: '../aset/wayang-arjuna-bayang.webp',
+    kanan: '../aset/wayang-cakil-bayang.webp',
+    teks: 'Seperti Arjuna menghadapi Cakil yang lincah, setiap rintangan menuju pelaminan telah kami lewati dengan sabar dan tenang.',
+  },
   prosesi: [
     { waktu: 'Jumat, 14 Mei · 09.00', nama: 'Pasang Tarub', makna: 'Janur dan tuwuhan dipasang di depan rumah, tanda keluarga tengah punya hajat dan memohon kelancaran.' },
     { waktu: 'Jumat, 14 Mei · 15.00', nama: 'Siraman', makna: 'Calon pengantin dimandikan air kembang setaman oleh orang tua dan sesepuh, membersihkan diri lahir dan batin.' },
@@ -285,6 +302,58 @@ html.mode-edit .ketuk { display: none; }
 .kutipan { margin: 18px 0 0; padding: 0 6px; text-align: center; }
 .kutipan p { margin: 0; font: italic 500 19px/1.5 var(--f-judul); white-space: pre-line; }
 .kutipan cite { display: block; margin-top: 10px; font: 500 11px/1 var(--f-label); font-style: normal; letter-spacing: .18em; color: var(--marun); }
+
+/* Selingan: panggung atraksi wayang di tengah undangan */
+.atraksi { text-align: center; overflow: hidden; }
+.atraksi .judul { margin-bottom: 4px; }
+.panggung-atraksi { position: relative; height: 300px; margin: 0 -22px; }
+.panggung-atraksi::before { content: ""; position: absolute; inset: 6% 8% 0; pointer-events: none; background: radial-gradient(ellipse 55% 60% at 50% 55%, rgba(255,232,170,.75), rgba(255,200,110,.25) 50%, transparent 75%); }
+html:not(.mode-edit) .panggung-atraksi::before { animation: kedip 3.3s steps(1) infinite; }
+.panggung-atraksi::after { content: ""; position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 18px; background: linear-gradient(#5a3a1c, #3a230f 55%, #24150a); border-top: 2px solid #7d5629; box-shadow: 0 -6px 14px rgba(40,12,0,.35); }
+.atraksi .masuk { position: absolute; bottom: 12px; height: 74%; width: 52%; }
+.atraksi .masuk:nth-child(1) { left: -2%; }
+.atraksi .masuk:nth-child(2) { right: -2%; }
+.atraksi .tokoh { width: 100%; height: 100%; cursor: pointer; background-position: center bottom; transform-origin: 50% 100%; }
+.atraksi .tokoh[data-empty] { display: none; }
+.atraksi .masuk:nth-child(1) .tokoh { filter: drop-shadow(12px 6px 8px rgba(60,22,0,.4)); }
+.atraksi .masuk:nth-child(2) .tokoh { filter: drop-shadow(-12px 6px 8px rgba(60,22,0,.4)); }
+/* tokoh masuk dari samping kelir, kabur lalu tajam seperti didekatkan ke layar */
+.atraksi .masuk { transition: transform 1.3s cubic-bezier(.3,1.4,.5,1) .15s, filter 1s ease .15s; }
+.rv .panggung-atraksi:not(.in) .masuk:nth-child(1) { transform: translateX(-90%) rotate(-8deg); filter: blur(8px); }
+.rv .panggung-atraksi:not(.in) .masuk:nth-child(2) { transform: translateX(90%) rotate(8deg); filter: blur(8px); }
+.teks-atraksi { max-width: 34ch; margin: 14px auto 0; font: italic 500 18px/1.5 var(--f-judul); color: var(--bayang); }
+/* gelembung ucapan punakawan, bergantian */
+.gelembung { position: absolute; z-index: 4; top: 2%; max-width: 46%; margin: 0; padding: 9px 12px; border-radius: 16px; background: var(--kartu); box-shadow: 0 10px 22px rgba(90,32,4,.25); font: italic 600 15px/1.3 var(--f-judul); color: var(--bayang); opacity: 0; transform: scale(.6); }
+.gelembung::after { content: ""; position: absolute; bottom: -7px; width: 14px; height: 14px; background: inherit; transform: rotate(45deg); }
+.g-kiri { left: 6%; transform-origin: 20% 100%; } .g-kiri::after { left: 26px; }
+.g-kanan { right: 6%; top: 14%; transform-origin: 80% 100%; } .g-kanan::after { right: 26px; }
+html.mode-edit .gelembung { opacity: 1; transform: none; }
+html:not(.mode-edit) .garagara .panggung-atraksi.main .g-kiri { animation: ujar-a 9s ease-in-out infinite; }
+html:not(.mode-edit) .garagara .panggung-atraksi.main .g-kanan { animation: ujar-b 9s ease-in-out infinite; }
+@keyframes ujar-a { 0%, 4% { opacity: 0; transform: scale(.6); } 8%, 40% { opacity: 1; transform: scale(1); } 46%, 100% { opacity: 0; transform: scale(.8) translateY(-6px); } }
+@keyframes ujar-b { 0%, 50% { opacity: 0; transform: scale(.6); } 54%, 88% { opacity: 1; transform: scale(1); } 94%, 100% { opacity: 0; transform: scale(.8) translateY(-6px); } }
+/* Gara-gara: Semar berjoget pelan, Bagong melompat-lompat, panggung sesekali bergetar */
+html:not(.mode-edit) .garagara .in .semar { animation: joget 1.8s ease-in-out infinite; }
+html:not(.mode-edit) .garagara .in .bagong { animation: lompat 2.4s cubic-bezier(.3,0,.4,1) infinite; }
+html:not(.mode-edit) .garagara .panggung-atraksi.main { animation: getar 9s linear infinite; }
+@keyframes joget { 0%, 100% { transform: rotate(-4deg) translateY(0); } 25% { transform: rotate(0) translateY(-5%); } 50% { transform: rotate(4deg) translateY(0); } 75% { transform: rotate(0) translateY(-5%); } }
+@keyframes lompat { 0%, 100% { transform: translateY(0) scale(1, 1); } 10% { transform: translateY(0) scale(1.08, .9); } 30% { transform: translateY(-24%) rotate(-6deg) scale(.96, 1.05); } 45% { transform: translateY(-28%) rotate(4deg); } 62% { transform: translateY(0) scale(1.1, .88); } 72% { transform: translateY(-6%) scale(1); } 82% { transform: translateY(0); } }
+@keyframes getar { 0%, 47%, 53%, 100% { transform: none; } 48% { transform: translate(-3px, 1px) rotate(-.4deg); } 49% { transform: translate(3px, -1px) rotate(.4deg); } 50% { transform: translate(-2px, 0); } 51% { transform: translate(2px, 1px); } 52% { transform: translate(-1px, 0); } }
+/* Perang kembang: Cakil menyerang sambil bersalto, Arjuna menangkis, kilat di titik benturan */
+.garagara .masuk { height: 66%; }
+.perang .masuk:nth-child(1) { width: 56%; left: -6%; }
+.perang .masuk:nth-child(2) { width: 50%; right: -4%; }
+.perang .cakil { transform-origin: 50% 55%; }
+html:not(.mode-edit) .perang .panggung-atraksi.main .satriya { animation: tangkis 5s ease-in-out infinite; }
+html:not(.mode-edit) .perang .panggung-atraksi.main .cakil { animation: salto 5s cubic-bezier(.4,0,.3,1) infinite; }
+@keyframes salto { 0%, 8% { transform: none; } 18% { transform: translateX(-10%) translateY(0) rotate(-6deg); } 30% { transform: translateX(-34%) translateY(-38%) rotate(-200deg); } 40% { transform: translateX(-52%) translateY(-6%) rotate(-360deg); } 46% { transform: translateX(-48%) rotate(-372deg); } 52% { transform: translateX(-20%) translateY(-10%) rotate(-345deg); } 60% { transform: translateX(-4%) rotate(-365deg); } 66%, 100% { transform: rotate(-360deg); } }
+@keyframes tangkis { 0%, 34% { transform: none; } 42% { transform: translateX(12%) rotate(4deg); } 50% { transform: translateX(4%) rotate(-2deg); } 62%, 100% { transform: none; } }
+.kilat { position: absolute; z-index: 2; left: 50%; top: 38%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, #fff8e0 0 8%, rgba(255,226,150,.9) 14%, rgba(255,190,90,.35) 38%, transparent 62%), conic-gradient(from 10deg, transparent 0 6%, rgba(255,240,200,.85) 7% 8%, transparent 9% 22%, rgba(255,240,200,.8) 23% 24%, transparent 25% 40%, rgba(255,240,200,.85) 41% 42%, transparent 43% 58%, rgba(255,240,200,.8) 59% 60%, transparent 61% 76%, rgba(255,240,200,.85) 77% 78%, transparent 79%); -webkit-mask: radial-gradient(circle, #000 40%, transparent 70%); mask: radial-gradient(circle, #000 40%, transparent 70%); }
+html:not(.mode-edit) .perang .panggung-atraksi.main .kilat { animation: kilat 5s ease-out infinite; }
+@keyframes kilat { 0%, 39% { opacity: 0; transform: scale(.3) rotate(0); } 42% { opacity: 1; transform: scale(1.15) rotate(20deg); } 52% { opacity: 0; transform: scale(1.5) rotate(40deg); } 100% { opacity: 0; } }
+.atraksi .tokoh.aksi { animation: sembah-foto .9s ease-in-out !important; }
+@media (prefers-reduced-motion: reduce) { .atraksi * { animation: none !important; } }
 
 /* Paraga (mempelai): potret besar yang memudar ke panggung malam */
 .paraga-list { display: grid; gap: 18px; }
@@ -664,6 +733,19 @@ html.musik-on .navigasi .tombol-musik img { animation: tabuh 0.6s ease-in-out in
     </div>
   </section>
 
+  <!-- Selingan: Gara-gara (punakawan berjoget) -->
+  <section class="bagian terang atraksi garagara" id="garagara" data-if="garagara">
+    <span class="babak label" data-k="garagara.label"></span>
+    <h2 class="judul" data-reveal data-k="garagara.judul"></h2>
+    <div class="panggung-atraksi" data-reveal="panggung">
+      <div class="masuk"><div class="slot tokoh semar" data-src="garagara.kiri" role="img" aria-label="Semar"></div></div>
+      <div class="masuk"><div class="slot tokoh bagong" data-src="garagara.kanan" role="img" aria-label="Bagong"></div></div>
+      <p class="gelembung g-kiri" data-if="garagara.ucapKiri" data-k="garagara.ucapKiri"></p>
+      <p class="gelembung g-kanan" data-if="garagara.ucapKanan" data-k="garagara.ucapKanan"></p>
+    </div>
+    <p class="teks tengah teks-atraksi" data-reveal data-k="garagara.teks"></p>
+  </section>
+
   <!-- Babak IV: Upacara adat -->
   <section class="bagian terang" id="prosesi" data-if="prosesi">
     <span class="babak label">Babak IV · Upacara</span>
@@ -688,6 +770,18 @@ html.musik-on .navigasi .tombol-musik img { animation: tabuh 0.6s ease-in-out in
     <div class="lampahan" data-each="kisah">
       <template><article class="adegan-kisah" data-reveal="up"><small data-k=".tahun"></small><div><h4 data-k=".judul"></h4><p data-k=".cerita"></p></div></article></template>
     </div>
+  </section>
+
+  <!-- Selingan: Perang kembang (Arjuna melawan Cakil) -->
+  <section class="bagian terang atraksi perang" id="perang-kembang" data-if="perangKembang">
+    <span class="babak label" data-k="perangKembang.label"></span>
+    <h2 class="judul" data-reveal data-k="perangKembang.judul"></h2>
+    <div class="panggung-atraksi" data-reveal="panggung">
+      <div class="masuk"><div class="slot tokoh satriya" data-src="perangKembang.kiri" role="img" aria-label="Arjuna"></div></div>
+      <div class="masuk"><div class="slot tokoh cakil" data-src="perangKembang.kanan" role="img" aria-label="Cakil"></div></div>
+      <i class="kilat" aria-hidden="true"></i>
+    </div>
+    <p class="teks tengah teks-atraksi" data-reveal data-k="perangKembang.teks"></p>
   </section>
 
   <!-- Galeri -->
@@ -828,6 +922,12 @@ html.musik-on .navigasi .tombol-musik img { animation: tabuh 0.6s ease-in-out in
     if (edit) return;
     document.querySelectorAll('.bilah').forEach((b) => b.addEventListener('click', () => {
       tabuh(+b.dataset.nada || 0); b.classList.remove('tabuh'); void b.offsetWidth; b.classList.add('tabuh');
+    }));
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('main', e.isIntersecting)), { threshold: .35 }) : null;
+    document.querySelectorAll('.panggung-atraksi').forEach((p) => { if (io) io.observe(p); else p.classList.add('main'); });
+    document.querySelectorAll('.atraksi .tokoh').forEach((w, i) => w.addEventListener('click', () => {
+      w.classList.add('aksi'); tabuh(i + 1);
+      clearTimeout(w._t); w._t = setTimeout(() => w.classList.remove('aksi'), 950);
     }));
     document.querySelectorAll('.adegan .wayang').forEach((w, i) => w.addEventListener('click', () => {
       w.classList.add('sembah'); tabuh(i ? 4 : 2);

@@ -25,7 +25,7 @@
     template: [
       klasik('11-wayang', 'Pagelaran', ['adat', 'kreatif'], 'Pertunjukan wayang kulit Jawa',
         'Kelir jingga disinari blencong dari belakang. Siluet wayang berukir Arjuna dan Sumbadra bergerak seperti dimainkan dalang, mengapit gunungan yang berpijar.',
-        ['Foto wayang kulit asli', 'Weton dihitung otomatis', 'Hitung mundur di bilah saron yang bisa ditabuh', 'Rangkaian upacara adat beserta maknanya', 'Aksara Jawa dan iringan bernuansa gamelan']),
+        ['Foto wayang kulit asli', 'Selingan gara-gara & perang kembang beranimasi', 'Weton dihitung otomatis', 'Hitung mundur di bilah saron yang bisa ditabuh', 'Rangkaian upacara adat beserta maknanya', 'Aksara Jawa dan iringan bernuansa gamelan']),
       klasik('7-zamrud', 'Zamrud', ['elegan', 'islami'], 'Hijau zamrud dan emas',
         'Monogram berbingkai laurel, lencana ikon acara, kalender, susunan acara, dan pemutar musik di dok bawah.',
         ['Monogram laurel', 'Kalender dan susunan acara', 'Dress code dengan contoh warna', 'QRIS dan amplop digital', 'Dok navigasi dengan pemutar musik']),

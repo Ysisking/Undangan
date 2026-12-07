@@ -27,7 +27,7 @@
     "pria": "../aset/wayang-arjuna-bayang.webp",
     "putri": "../aset/wayang-sumbadra-bayang.webp",
     "kayon": "../aset/wayang-gunungan-emas.webp",
-    "kredit": "Foto wayang Arjuna, Sumbadra & gunungan: koleksi Tropenmuseum, CC BY-SA 3.0"
+    "kredit": "Foto wayang (Arjuna, Sumbadra, Semar, Bagong, Cakil, gunungan): koleksi Tropenmuseum, CC BY-SA 3.0"
   },
   "narasi": {
     "jawa": "Kocap kacarita, ing tlatah Surakarta wonten satriya bagus Damar lan putri ayu Kinanthi. Sinawang saking tebih, katingal kados sekar kaliyan kumbang ingkang tansah manunggal.",
@@ -82,6 +82,22 @@
       "peta": "https://maps.google.com/?q=Gedung+Wayang+Orang+Sriwedari"
     }
   ],
+  "garagara": {
+    "label": "Selingan · Gara-gara",
+    "judul": "Goro-goro!",
+    "kiri": "../aset/wayang-semar-bayang.webp",
+    "kanan": "../aset/wayang-bagong-bayang.webp",
+    "ucapKiri": "Mbregegeg ugeg-ugeg… Monggo sami rawuh!",
+    "ucapKanan": "Ampun kesupen paring pangestu nggih!",
+    "teks": "Para punakawan ikut bersuka cita. Semar dan Bagong mengajak Bapak/Ibu/Saudara/i hadir dan memberi doa restu."
+  },
+  "perangKembang": {
+    "label": "Selingan · Perang Kembang",
+    "judul": "Rintangan Telah Dilalui",
+    "kiri": "../aset/wayang-arjuna-bayang.webp",
+    "kanan": "../aset/wayang-cakil-bayang.webp",
+    "teks": "Seperti Arjuna menghadapi Cakil yang lincah, setiap rintangan menuju pelaminan telah kami lewati dengan sabar dan tenang."
+  },
   "prosesi": [
     {
       "waktu": "Jumat, 14 Mei · 09.00",
